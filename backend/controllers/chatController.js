@@ -39,7 +39,6 @@ const validateChatForm = [
     .custom((value) => {
       // check that there are at least two members
       const members = JSON.parse(value);
-      console.log(members);
 
       if (members.length < 2)
         throw new Error(
@@ -124,15 +123,19 @@ const postChatForm = [
         throw new Error("Signed in user's id doesn't match params user id.");
 
       const membersArray = JSON.parse(members);
-      const mutualFriendsId = (await findUserMutualFriends(userId)).map(
-        (friend) => friend.user2,
+      const mutualFriendsIds = (await findUserMutualFriends(userId)).map(
+        (friend) => friend.id,
       );
       const friendedMembers = membersArray.filter((memberId) =>
-        mutualFriendsId.includes(memberId),
+        mutualFriendsIds.includes(Number(memberId)),
       );
-      const uniqueMembers = [...new Set(friendedMembers)];
+      // we add userId to the members list here, just personal preference
+      const uniqueMembers = [...new Set(friendedMembers), userId];
 
-      const groupChat = await createGroupChat(name, uniqueMembers);
+      const groupChat = await createGroupChat(name, [
+        ...uniqueMembers,
+        Number(userId),
+      ]);
 
       return res.json({
         apiVersion: "1.0",

@@ -48,7 +48,7 @@ async function createGroupChat(name, members) {
       data: {
         name: name,
         members: {
-          connect: members.map((id) => ({ id })),
+          connect: members.map((id) => ({ id: Number(id) })),
         },
       },
     });

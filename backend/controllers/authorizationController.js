@@ -4,6 +4,7 @@ import { body, validationResult, matchedData } from "express-validator";
 import { createUser, findUserByEmail } from "../db/authorizationDb.js";
 import { requiredErr, lengthErr } from "../utils.js";
 import passport from "passport";
+import { createTakenUsername, findTakenUsername } from "../db/userDb.js";
 
 const emailErr = "must be a valid email address";
 const inUseErr = "is already registered";
@@ -81,8 +82,10 @@ const validateSignUp = [
       const usernameExists = await findTakenUsername(value);
 
       if (usernameExists) {
+        console.log("ERRO")
         throw new Error("Username already in database");
       }
+      console.log("bruh")
 
       return true;
     })
@@ -106,6 +109,7 @@ const postSignUp = [
   validateSignUp,
   async (req, res, next) => {
     const errors = validationResult(req);
+    console.log(errors)
     if (!errors.isEmpty()) {
       return res.status(400).json({
         apiVersion: "1.0",
@@ -128,6 +132,7 @@ const postSignUp = [
         username,
         defaultProfilePicture,
       );
+      await createTakenUsername(username);
       return res.json({
         apiVersion: "1.0",
         status: "success",
