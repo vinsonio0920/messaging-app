@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "./ChatForm.module.css";
-import { useFetcher } from "react-router";
+import { useFetcher, useNavigate } from "react-router";
 import { sortFriendsList } from "../utils";
 
 const FriendLi = ({ friend, selectedFriends, setSelectedFriends }) => {
@@ -42,8 +42,9 @@ const FriendLi = ({ friend, selectedFriends, setSelectedFriends }) => {
   );
 };
 
-const ChatForm = ({ user }) => {
+const ChatForm = ({ user, setShowChatForm }) => {
   const fetcher = useFetcher();
+  const navigate = useNavigate();
   const [friends, setFriends] = useState([]);
   const [chatName, setChatName] = useState(
     localStorage.getItem("chatFormName") ?? "",
@@ -54,7 +55,14 @@ const ChatForm = ({ user }) => {
   const [errors, setErrors] = useState([]);
   const [selectedFriends, setSelectedFriends] = useState([]);
 
-  console.log(fetcher.data);
+  useEffect(() => {
+    console.log(fetcher.state);
+    console.log(fetcher.data?.status === "success");
+    if (fetcher.state === "idle" && fetcher.data?.status === "success") {
+      setShowChatForm(false);
+      return navigate(`/chats/${fetcher.data?.data?.id}`);
+    }
+  }, [fetcher, navigate, setShowChatForm]);
 
   const friendsList =
     friends &&

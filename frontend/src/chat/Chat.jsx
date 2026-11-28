@@ -387,13 +387,31 @@ const Chat = () => {
     <>
       <header className={styles.chatHeader}>
         <div className={styles.profileInfo}>
-          <img
-            src={otherUser?.profile}
-            alt={`${otherUser?.username}'s profile picture`}
-            width="32"
-            className={styles.profilePicture}
-          />
-          <h1 className={styles.username}>{otherUser?.username}</h1>
+          {chatData?.name ? (
+            <div className={styles.groupChatImage}>
+              {chatData?.members
+                .filter((member) => member.id !== user.id)
+                .slice(0, 4)
+                .map((member) => (
+                  <img
+                    key={member.username}
+                    src={member.profile}
+                    alt={`${member.username}'s profile picture`}
+                    width="32"
+                  />
+                ))}
+            </div>
+          ) : (
+            <img
+              src={otherUser?.profile}
+              alt={`${otherUser?.username}'s profile picture`}
+              width="32"
+              className={styles.profilePicture}
+            />
+          )}
+          <h1 className={styles.username}>
+            {chatData?.name ? chatData?.name : otherUser?.username}
+          </h1>
         </div>
         <p className={styles.chatStartDate}>
           Chatting since {chatData && formatChatDate(chatData.date)}

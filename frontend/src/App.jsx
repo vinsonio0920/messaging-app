@@ -7,50 +7,14 @@ import { ChatForm } from "./chatForm/ChatForm.jsx";
 
 function App() {
   const navigate = useNavigate();
-  const { user } = useLoaderData();
+  const { user, chats } = useLoaderData();
   const [showSidebar, setShowSidebar] = useState(false);
   const [showSidebarOverlay, setShowSidebarOverlay] = useState(false);
   const [showFormOverlay, setShowFormOverlay] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showFriendsForm, setShowFriendsForm] = useState(false);
   const [showChatForm, setShowChatForm] = useState(false);
-  const [chats, setChats] = useState([]);
   const [errors, setErrors] = useState([]);
-
-  // fetch all user chats for list
-  // also update chat after user made friends!
-  useEffect(() => {
-    if (!user) return;
-
-    async function fetchChats() {
-      try {
-        // also add auth bearer token here later
-        const url = `${import.meta.env.VITE_SERVER_URL}/chats`;
-
-        const response = await fetch(url, {
-          method: "POST",
-          headers: {
-            Authorization: "Bearer " + localStorage.getItem("jwtToken"),
-          },
-          body: new URLSearchParams({
-            userId: user.id,
-          }),
-        });
-        const result = await response.json();
-
-        if (result.status === "success") {
-          setChats(result.data);
-        } else {
-          throw new Error("Error fetching the chats!");
-        }
-      } catch (error) {
-        console.error(error);
-        setErrors((prevState) => [...prevState, "chats"]);
-      }
-    }
-
-    fetchChats();
-  }, [user]);
 
   // remove dropdown on any click that isn't the profile's
   useEffect(() => {
@@ -142,7 +106,9 @@ function App() {
   return (
     <div className={styles.pageContainer}>
       {showFriendsForm && <MessageForm user={user} />}
-      {showChatForm && <ChatForm user={user} />}
+      {showChatForm && (
+        <ChatForm user={user} setShowChatForm={setShowChatForm} />
+      )}
       <nav
         className={`${styles.navbar} ${showSidebar ? styles.showSidebar : styles.hideSidebar}`}
       >
@@ -184,7 +150,7 @@ function App() {
                   <span className={styles.sidebarText}>Home</span>
                 </Link>
               </li>
-              {errors.includes("chats") && (
+              {chats === "error" && (
                 <li className={styles.chatsError}>
                   <span
                     className={`material-symbols-outlined ${styles.errorIcon}`}
@@ -197,28 +163,44 @@ function App() {
                   </span>
                 </li>
               )}
-              {chats.length > 0
+              {chats !== "error" && chats.length > 0
                 ? chats.map((chat) => {
-                    const userInfo = chat.members.filter(
-                      (member) => member.id !== user.id,
-                    )[0];
+                    // excludes user in the group chat image (unnecessary)
+                    const groupChatMembers = chat.members
+                      .filter((member) => member.id !== user.id)
+                      .slice(0, 4);
                     return (
-                      <li key={userInfo.id} onClick={handleSidebarLiClick}>
+                      <li key={chat.id} onClick={handleSidebarLiClick}>
                         <Link to={`/chats/${chat.id}`}>
-                          <img
-                            src={userInfo.profile}
-                            alt={`${userInfo.username}'s profile picture`}
-                            width="32"
-                            className={styles.profilePicture}
-                          />
+                          {chat.name ? (
+                            <div className={styles.groupChatImage}>
+                              {groupChatMembers.map((member) => (
+                                <img
+                                  key={member.username}
+                                  src={member.profile}
+                                  alt={`${member.username}'s profile picture`}
+                                  width="32"
+                                />
+                              ))}
+                            </div>
+                          ) : (
+                            <img
+                              src={groupChatMembers[0].profile}
+                              alt={`${groupChatMembers[0].username}'s profile picture`}
+                              width="32"
+                              className={styles.profilePicture}
+                            />
+                          )}
                           <p className={styles.sidebarText}>
-                            {userInfo.username}
+                            {chat.name
+                              ? chat.name
+                              : groupChatMembers[0].username}
                           </p>
                         </Link>
                       </li>
                     );
                   })
-                : !errors.includes("chats") && (
+                : chats !== "error" && (
                     <li>
                       <p
                         className={`${styles.emptyChatsPara} ${styles.sidebarText}`}
