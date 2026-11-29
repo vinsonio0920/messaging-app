@@ -74,12 +74,8 @@ function App() {
       const result = await response.json();
 
       if (result.status === "success") {
-        // remove jwtToken on localStorage and update user state
-        localStorage.removeItem("jwtToken");
-        localStorage.removeItem("profileUsername");
-        localStorage.removeItem("profileImage");
-        localStorage.removeItem("chatFormName");
-        localStorage.removeItem("chatFormSearch");
+        // remove all items in local storage
+        localStorage.clear();
 
         handleSidebarClick();
         return navigate("/sign-in", { replace: true });

@@ -54,6 +54,7 @@ const signUpAction = async ({ request }) => {
       if (signInResult.status === "success") {
         const token = signInResult.data.token;
         localStorage.setItem("jwtToken", token);
+        localStorage.setItem("userId", result.data.id);
 
         return redirect("/");
       } else {
@@ -61,7 +62,6 @@ const signUpAction = async ({ request }) => {
         return redirect("/sign-in");
       }
     } else {
-      console.log(result);
       return result;
     }
   } catch (error) {

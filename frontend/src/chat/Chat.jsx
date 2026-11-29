@@ -71,7 +71,6 @@ const MessageForm = ({
     } else if (event.code === "Enter") {
       event.preventDefault();
       const formData = new FormData(messageFormRef.current);
-      console.log(formData);
       formData.set("message", textValue);
       fetcher.submit(formData, { method: "POST" });
     }

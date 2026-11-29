@@ -56,8 +56,6 @@ const ChatForm = ({ user, setShowChatForm }) => {
   const [selectedFriends, setSelectedFriends] = useState([]);
 
   useEffect(() => {
-    console.log(fetcher.state);
-    console.log(fetcher.data?.status === "success");
     if (fetcher.state === "idle" && fetcher.data?.status === "success") {
       setShowChatForm(false);
       return navigate(`/chats/${fetcher.data?.data?.id}`);
@@ -158,18 +156,16 @@ const ChatForm = ({ user, setShowChatForm }) => {
               {friends && friends.length === 0 && (
                 <li>You have no friends right now.</li>
               )}
-              {friendsList && friendsList.length > 0 ? (
-                friendsList.map((friend) => (
-                  <FriendLi
-                    key={friend.id}
-                    friend={friend}
-                    selectedFriends={selectedFriends}
-                    setSelectedFriends={setSelectedFriends}
-                  />
-                ))
-              ) : (
-                <li>No friends found</li>
-              )}
+              {friendsList && friendsList.length > 0
+                ? friendsList.map((friend) => (
+                    <FriendLi
+                      key={friend.id}
+                      friend={friend}
+                      selectedFriends={selectedFriends}
+                      setSelectedFriends={setSelectedFriends}
+                    />
+                  ))
+                : friends?.length !== 0 && search && <li>No friends found</li>}
             </ul>
             {fetcher.data?.errors?.find(
               (error) => error.path === "members",
