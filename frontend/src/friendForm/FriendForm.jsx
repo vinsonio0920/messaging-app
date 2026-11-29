@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./FriendForm.module.css";
 import { compareUsersList, sortPendingAcceptance } from "../utils";
+import { useFetcher } from "react-router";
 
 const UserLi = ({
   currentUserId,
@@ -64,11 +65,12 @@ const UserLi = ({
 };
 
 const MessageForm = ({ user }) => {
+  const fetcher = useFetcher();
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState(null);
   const [friends, setFriends] = useState(null);
   const [selectedUser, setSelectedUser] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   const usersList =
     users &&
@@ -110,10 +112,9 @@ const MessageForm = ({ user }) => {
         }
       } catch (error) {
         console.error(error);
-        setError({
-          message:
-            "There was an error getting the users. Please try again later.",
-        });
+        setError(
+          "There was an error fetching the friends. Please try again later.",
+        );
       }
     }
 
@@ -131,13 +132,15 @@ const MessageForm = ({ user }) => {
         }
       } catch (error) {
         console.error(error);
-        setError(true);
+        setError(
+          "There was an error fetching the friends. Please try again later.",
+        );
       }
     }
 
     fetchUserData();
     fetchFriendsData();
-  }, [user]);
+  }, [user, fetcher]);
 
   function handleInputEnter(event) {
     if (event.key === "Enter") {
@@ -149,42 +152,11 @@ const MessageForm = ({ user }) => {
     setSearch(event.target.value);
   }
 
-  async function handleSubmitClick(event) {
-    event.preventDefault();
-
-    try {
-      const url = `${import.meta.env.VITE_SERVER_URL}/users/${user.id}/friends/${selectedUser}`;
-
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("jwtToken"),
-        },
-      });
-
-      const result = await response.json();
-      if (result.status === "success") {
-        // update to make friend requested/friended and reset states
-        const newFriends = [...friends, result.data];
-        setFriends(newFriends);
-        setError(null);
-      } else {
-        throw new Error("Problem posting request to server");
-      }
-    } catch (err) {
-      console.error(err);
-      setError({
-        message:
-          "There was an error submitting your request. Please try again later.",
-      });
-    }
-  }
-
   return (
     <div className={`${styles.friendFormContainer} friendFormContainer`}>
       <div className={styles.friendDiv}>
         <h1>Friends</h1>
-        <form className={styles.friendForm}>
+        <fetcher.Form method="POST" className={styles.friendForm}>
           <label htmlFor="search" className="visually-hidden">
             Search users
           </label>
@@ -196,13 +168,23 @@ const MessageForm = ({ user }) => {
             onChange={handleInputChange}
             onKeyDown={handleInputEnter}
           />
-          <input
-            type="hidden"
-            id="targetUser"
-            name="targetUser"
-            value={selectedUser}
-          />
-          {error ? <p className={styles.errorPara}>{error.message}</p> : null}
+          <div>
+            <input
+              type="hidden"
+              id="targetUser"
+              name="targetUser"
+              value={selectedUser}
+            />
+            <input type="hidden" id="userId" name="userId" value={user.id} />
+          </div>
+
+          {(error || fetcher.data?.status === "error") && (
+            <p className={styles.errorPara}>
+              {(fetcher?.data?.status === "error" &&
+                "There was an error submitting your request. Please try again later.") ||
+                error}
+            </p>
+          )}
           {users && users.length == 0 && <p>There are no users right now!</p>}
           {usersList && usersList.length > 0 ? (
             <ul className={styles.usersUl}>
@@ -218,19 +200,20 @@ const MessageForm = ({ user }) => {
               ))}
             </ul>
           ) : (
-            <p>No users found</p>
+            !error && <p>No users found</p>
           )}
           <div>
             <button
               type="submit"
+              name="type"
+              value="friends"
               className={styles.submitButton}
               disabled={disableButton}
-              onClick={handleSubmitClick}
             >
               Send Request
             </button>
           </div>
-        </form>
+        </fetcher.Form>
       </div>
     </div>
   );

@@ -23,6 +23,26 @@ const appAction = async ({ request }) => {
     } catch (error) {
       console.error(error.message);
     }
+  } else if (formType === "friends") {
+    try {
+      const url = `${import.meta.env.VITE_SERVER_URL}/users/${formData.userId}/friends/${formData.targetUser}`;
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("jwtToken"),
+        },
+      });
+
+      const result = await response.json();
+
+      return result;
+    } catch (error) {
+      console.error(error);
+      return {
+        status: "error",
+      };
+    }
   }
 };
 
