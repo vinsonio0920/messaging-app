@@ -42,7 +42,7 @@ const FriendLi = ({ friend, selectedFriends, setSelectedFriends }) => {
   );
 };
 
-const ChatForm = ({ user, setShowChatForm }) => {
+const ChatForm = ({ user, setShowChatForm, setShowFormOverlay }) => {
   const fetcher = useFetcher();
   const navigate = useNavigate();
   const [friends, setFriends] = useState([]);
@@ -58,9 +58,10 @@ const ChatForm = ({ user, setShowChatForm }) => {
   useEffect(() => {
     if (fetcher.state === "idle" && fetcher.data?.status === "success") {
       setShowChatForm(false);
-      return navigate(`/chats/${fetcher.data?.data?.id}`);
+      setShowFormOverlay(false);
+      navigate(`/chats/${fetcher.data?.data?.id}`);
     }
-  }, [fetcher, navigate, setShowChatForm]);
+  }, [fetcher, navigate, setShowChatForm, setShowFormOverlay]);
 
   const friendsList =
     friends &&

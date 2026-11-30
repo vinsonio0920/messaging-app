@@ -408,9 +408,16 @@ const Chat = () => {
               className={styles.profilePicture}
             />
           )}
-          <h1 className={styles.username}>
-            {chatData?.name ? chatData?.name : otherUser?.username}
-          </h1>
+          <div className={styles.chatMetadata}>
+            <h1 className={styles.username}>
+              {chatData?.name ? chatData?.name : otherUser?.username}
+            </h1>
+            {members?.length - 1 > 1 && (
+              <p
+                className={styles.membersCount}
+              >{`${members.length - 1} members`}</p>
+            )}
+          </div>
         </div>
         <p className={styles.chatStartDate}>
           Chatting since {chatData && formatChatDate(chatData.date)}

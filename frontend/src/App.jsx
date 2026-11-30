@@ -103,7 +103,11 @@ function App() {
     <div className={styles.pageContainer}>
       {showFriendsForm && <MessageForm user={user} />}
       {showChatForm && (
-        <ChatForm user={user} setShowChatForm={setShowChatForm} />
+        <ChatForm
+          user={user}
+          setShowChatForm={setShowChatForm}
+          setShowFormOverlay={setShowFormOverlay}
+        />
       )}
       <nav
         className={`${styles.navbar} ${showSidebar ? styles.showSidebar : styles.hideSidebar}`}

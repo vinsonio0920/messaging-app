@@ -102,6 +102,11 @@
 
 .messagesParentLi {
   flex: 1 1 auto;
+  /* 100% - (logo li height) - (logo li margin) - (profile li height) */
+  max-height: calc(100% - 3.25rem - 2.5rem - 5.5rem);
+  scrollbar-width: none;
+  overflow-y: scroll;
+  margin-bottom: 0.5rem;
 }
 
 .chatsError,
