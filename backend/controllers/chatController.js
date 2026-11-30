@@ -297,9 +297,6 @@ async function deleteChatMessage(req, res, next) {
   const { messageId } = req.params;
   const { userId } = req.body;
 
-  // tomorrow finish these and maybe start on the frontend (optional)!
-  // and also the delete... (simply delete the image url!)
-
   try {
     const jwtToken = req.headers["authorization"].split(" ")[1];
     const userIdMatches = jwtUserIdMatches(userId, jwtToken);

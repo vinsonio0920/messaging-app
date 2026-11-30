@@ -70,6 +70,9 @@ async function findAllChats(userId) {
           },
         },
       },
+      orderBy: {
+        lastMessageAt: "desc",
+      },
       include: {
         members: true,
       },

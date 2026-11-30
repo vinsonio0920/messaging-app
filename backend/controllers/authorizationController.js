@@ -82,10 +82,10 @@ const validateSignUp = [
       const usernameExists = await findTakenUsername(value);
 
       if (usernameExists) {
-        console.log("ERRO")
+        console.log("ERRO");
         throw new Error("Username already in database");
       }
-      console.log("bruh")
+      console.log("bruh");
 
       return true;
     })
@@ -109,7 +109,6 @@ const postSignUp = [
   validateSignUp,
   async (req, res, next) => {
     const errors = validationResult(req);
-    console.log(errors)
     if (!errors.isEmpty()) {
       return res.status(400).json({
         apiVersion: "1.0",

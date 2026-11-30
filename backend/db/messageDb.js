@@ -51,6 +51,15 @@ async function createMessage(message, userId, chatId, imageUrl) {
         chatId: Number(chatId),
       },
     });
+    // update chat last message date
+    await prisma.chat.update({
+      where: {
+        id: Number(chatId),
+      },
+      data: {
+        lastMessageAt: new Date(),
+      },
+    });
 
     return newMessage;
   } catch (err) {
@@ -70,6 +79,15 @@ async function updateMessage(messageId, message, imageUrl) {
         image: imageUrl,
       },
     });
+    console.log(updatedMessage);
+    await prisma.chat.update({
+      where: {
+        id: Number(updatedMessage.chatId),
+      },
+      data: {
+        lastMessageAt: new Date(),
+      },
+    });
 
     return updatedMessage;
   } catch (err) {
@@ -83,6 +101,15 @@ async function deleteMessage(messageId) {
     const deletedMessage = await prisma.message.delete({
       where: {
         id: Number(messageId),
+      },
+    });
+    // in the future, show a notification that the user deleted a message
+    await prisma.chat.update({
+      where: {
+        id: Number(deletedMessage.chatId),
+      },
+      data: {
+        lastMessageAt: new Date(),
       },
     });
 
