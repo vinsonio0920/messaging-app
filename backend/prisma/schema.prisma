@@ -28,6 +28,8 @@ model Message {
   senderId Int
   chat     Chat?    @relation(fields: [chatId], references: [id])
   chatId   Int?
+
+  @@index([chatId, date])
 }
 
 model UserFriends {
@@ -38,11 +40,14 @@ model UserFriends {
 }
 
 model Chat {
-  id       Int       @id @default(autoincrement())
-  name     String?
-  messages Message[]
-  members  User[]
-  date     DateTime  @default(now())
+  id            Int       @id @default(autoincrement())
+  name          String?
+  lastMessageAt DateTime  @default(now())
+  messages      Message[]
+  members       User[]
+  date          DateTime  @default(now())
+
+  @@index([lastMessageAt])
 }
 
 model Session {
