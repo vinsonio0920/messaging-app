@@ -134,6 +134,16 @@
   margin: 0;
 }
 
+.chatsUlContainer {
+  max-height: calc(100% - 3.5rem - 3.5rem - 3.5rem);
+  scrollbar-width: none;
+  overflow: auto;
+}
+
+.chatsUl {
+  height: 100%;
+}
+
 .chatsError {
   display: flex !important;
   font-size: 0.925rem;
@@ -151,6 +161,10 @@
 
 /* group chat image */
 
+.groupChatImageContainer {
+  position: relative;
+}
+
 .groupChatImage {
   position: relative;
   background-color: #e5e7eb;
@@ -163,6 +177,26 @@
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid #dfe0e2;
+}
+
+.groupChatImageContainer .membersCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: -0.25rem;
+  right: -0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  z-index: 5;
+}
+
+.membersCount span {
+  font-weight: 600;
+  font-size: 0.75rem;
 }
 
 /* 2 people layout */

@@ -163,52 +163,65 @@ function App() {
                   </span>
                 </li>
               )}
-              {chats !== "error" && chats.length > 0
-                ? chats.map((chat) => {
-                    // excludes user in the group chat image (unnecessary)
-                    const groupChatMembers = chat.members
-                      .filter((member) => member.id !== user.id)
-                      .slice(0, 4);
-                    return (
-                      <li key={chat.id} onClick={handleSidebarLiClick}>
-                        <Link to={`/chats/${chat.id}`}>
-                          {chat.name ? (
-                            <div className={styles.groupChatImage}>
-                              {groupChatMembers.map((member) => (
-                                <img
-                                  key={member.username}
-                                  src={member.profile}
-                                  alt={`${member.username}'s profile picture`}
-                                  width="32"
-                                />
-                              ))}
-                            </div>
-                          ) : (
-                            <img
-                              src={groupChatMembers[0].profile}
-                              alt={`${groupChatMembers[0].username}'s profile picture`}
-                              width="32"
-                              className={styles.profilePicture}
-                            />
-                          )}
-                          <p className={styles.sidebarText}>
-                            {chat.name
-                              ? chat.name
-                              : groupChatMembers[0].username}
-                          </p>
-                        </Link>
-                      </li>
-                    );
-                  })
-                : chats !== "error" && (
-                    <li>
-                      <p
-                        className={`${styles.emptyChatsPara} ${styles.sidebarText}`}
-                      >
-                        You have no chats right now.
-                      </p>
-                    </li>
-                  )}
+              {chats !== "error" && chats.length > 0 ? (
+                <li className={styles.chatsUlContainer}>
+                  <ul className={styles.chatsUl}>
+                    {chats.map((chat) => {
+                      // excludes user in the group chat image (unnecessary)
+                      const groupChatMembers = chat.members
+                        .filter((member) => member.id !== user.id)
+                        .slice(0, 4);
+                      return (
+                        <li key={chat.id} onClick={handleSidebarLiClick}>
+                          <Link to={`/chats/${chat.id}`}>
+                            {chat.name ? (
+                              <div className={styles.groupChatImageContainer}>
+                                <div className={styles.groupChatImage}>
+                                  {groupChatMembers.map((member) => (
+                                    <img
+                                      key={member.username}
+                                      src={member.profile}
+                                      alt={`${member.username}'s profile picture`}
+                                      width="32"
+                                    />
+                                  ))}
+                                </div>
+                                {chat.members.length - 1 > 4 && (
+                                  <p className={styles.membersCount}>
+                                    <span>{chat.members.length - 1}</span>
+                                  </p>
+                                )}
+                              </div>
+                            ) : (
+                              <img
+                                src={groupChatMembers[0].profile}
+                                alt={`${groupChatMembers[0].username}'s profile picture`}
+                                width="32"
+                                className={styles.profilePicture}
+                              />
+                            )}
+                            <p className={styles.sidebarText}>
+                              {chat.name
+                                ? chat.name
+                                : groupChatMembers[0].username}
+                            </p>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              ) : (
+                chats !== "error" && (
+                  <li>
+                    <p
+                      className={`${styles.emptyChatsPara} ${styles.sidebarText}`}
+                    >
+                      You have no chats right now.
+                    </p>
+                  </li>
+                )
+              )}
               <li>
                 <button
                   type="button"

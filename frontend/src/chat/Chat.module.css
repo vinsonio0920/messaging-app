@@ -156,6 +156,32 @@ html:has(.chatHeader) {
   overflow: auto;
 }
 
+.chatStartTime {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #626262;
+  max-width: 1000px;
+  margin: 0.5rem auto 2rem auto;
+}
+
+.chatStartTime span {
+  padding-inline: 0.5rem;
+  background-color: #fff;
+  z-index: 1;
+}
+
+.chatStartTime::after {
+  content: "";
+  background-color: #626262;
+  height: 1px;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
 .messageLi {
   display: flex;
   margin-bottom: 1.5rem;
@@ -524,6 +550,15 @@ html:has(.chatHeader) {
     height: 4.5rem;
   }
 
+  .chatMetadata:has(.membersCount) {
+    display: flex;
+    margin-bottom: 1rem;
+  }
+
+  .chatMetadata .membersCount {
+    margin: 0.1rem 0 0 1.5rem;
+  }
+
   .messagesUl {
     max-height: calc(100vh - 2.5rem - 4.1rem);
   }
@@ -603,6 +638,15 @@ html:has(.chatHeader) {
 @media (min-width: 700px) {
   .chatHeader {
     position: static;
+  }
+
+  .chatMetadata {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .chatMetadata .membersCount {
+    margin: 0;
   }
 
   .username {

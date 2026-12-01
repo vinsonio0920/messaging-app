@@ -71,9 +71,6 @@ const ChatForm = ({ user, setShowChatForm, setShowFormOverlay }) => {
       )
       .sort(sortFriendsList(selectedFriends));
 
-  // only enable when name is filled out for now
-  let disableButton = false;
-
   useEffect(() => {
     if (!user) return;
 
@@ -129,6 +126,10 @@ const ChatForm = ({ user, setShowChatForm, setShowFormOverlay }) => {
               name="name"
               value={chatName}
               onChange={handleChatChange}
+              className={
+                fetcher.data?.errors?.find((error) => error.path === "name") &&
+                "invalid"
+              }
             />
             {fetcher.data?.errors?.find((error) => error.path === "name") && (
               <p className={styles.errorPara}>

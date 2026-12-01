@@ -94,6 +94,10 @@ function formatMessageDate(date) {
   }
 }
 
+function formatChatStartDate(date) {
+  return `${format(date, "MMMM do, yyyy")} at ${format(date, "hh:mm aa")}`;
+}
+
 async function base64ToFile(dataUrl, filename = "upload") {
   const blob = await (await fetch(dataUrl)).blob();
   const ext = blob.type.split("/")[1] || "png";
@@ -106,6 +110,7 @@ export {
   sortPendingAcceptance,
   sortFriendsList,
   formatChatDate,
+  formatChatStartDate,
   formatMessageDate,
   base64ToFile,
 };

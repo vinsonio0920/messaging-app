@@ -73,15 +73,6 @@ button[type="submit"] {
   padding: 0.6rem 0.5rem;
 }
 
-input {
-  border: 1px solid #4c4b4b;
-}
-
-input.invalid {
-  border: 1px solid red;
-  background-color: #ffe3e3;
-}
-
 .inputErrorPara {
   font-size: 0.95rem;
   color: #ff2424;

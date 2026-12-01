@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useFetcher, useOutletContext, useParams } from "react-router";
-import { formatChatDate, formatMessageDate } from "../utils";
+import {
+  formatChatDate,
+  formatChatStartDate,
+  formatMessageDate,
+} from "../utils";
 import DOMPurify from "dompurify";
 import styles from "./Chat.module.css";
 
@@ -428,6 +432,14 @@ const Chat = () => {
         style={{ paddingBottom: `${ulPaddingBottom + 32}px` }}
         ref={messagesRef}
       >
+        <li>
+          <p className={styles.chatStartTime}>
+            <span>
+              Chat started{" "}
+              {chatData?.date && formatChatStartDate(chatData.date)}
+            </span>
+          </p>
+        </li>
         {messages?.map((message, index, array) => (
           <Message
             key={message.id}

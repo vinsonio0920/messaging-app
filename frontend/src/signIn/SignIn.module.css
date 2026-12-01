@@ -31,11 +31,6 @@
   margin-bottom: 1rem;
 }
 
-input.invalid {
-  border: 1px solid #ff0000;
-  background-color: #ffe3e3;
-}
-
 .inputErrorPara {
   color: #ff3434;
   background-color: #ffe3e3;
