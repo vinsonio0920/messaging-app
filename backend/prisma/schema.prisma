@@ -15,8 +15,11 @@ model User {
   previousUsernames String[]
   profile           String
   online            Boolean   @default(false)
+  lastSeenAt        DateTime  @default(now())
   messages          Message[]
   chats             Chat[]
+
+  @@index([lastSeenAt])
 }
 
 model Message {
