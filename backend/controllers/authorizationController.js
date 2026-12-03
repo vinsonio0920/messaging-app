@@ -1,10 +1,19 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { body, validationResult, matchedData } from "express-validator";
-import { createUser, findUserByEmail } from "../db/authorizationDb.js";
+import {
+  createUser,
+  findUserByEmail,
+  findUserInfoById,
+} from "../db/authorizationDb.js";
 import { requiredErr, lengthErr } from "../utils.js";
 import passport from "passport";
-import { createTakenUsername, findTakenUsername } from "../db/userDb.js";
+import {
+  createTakenUsername,
+  findTakenUsername,
+  updateLastSeenAt,
+} from "../db/userDb.js";
+import { jwtDecode } from "jwt-decode";
 
 const emailErr = "must be a valid email address";
 const inUseErr = "is already registered";
@@ -225,4 +234,40 @@ async function postSignOut(req, res, next) {
   });
 }
 
-export { checkAuthentication, postSignUp, postSignIn, postSignOut };
+async function checkLastSeenAt(req, res, next) {
+  // checks the last seen at of a user and updates it if required
+  try {
+    // checks if user is signed in
+    if (!req.headers["authorization"]) return next();
+    const jwtToken = req.headers["authorization"].split(" ")[1];
+    const decodedJwt = jwtDecode(jwtToken);
+
+    // skip if jwtToken expired
+    if (Date.now() >= decodedJwt.exp * 1000) return next();
+
+    const userId = decodedJwt.user.id;
+    // user returns lastSeenAt as Date while decodedJwt is a string
+    const user = await findUserInfoById(userId);
+    const lastSeenAt = new Date(user.lastSeenAt);
+
+    // if its been x minutes since the user's lastSeenAt was updated, update it!
+    const minuteThreshold = 4 * 60 * 1000; // 4 minutes
+    const timeElapsed = new Date().getTime() - lastSeenAt.getTime();
+    console.log(timeElapsed);
+
+    if (timeElapsed >= minuteThreshold) {
+      await updateLastSeenAt(userId);
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
+export {
+  checkAuthentication,
+  postSignUp,
+  postSignIn,
+  postSignOut,
+  checkLastSeenAt,
+};

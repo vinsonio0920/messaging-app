@@ -168,6 +168,24 @@ async function updateUser(userId, profileUrl, username, previousUsername) {
   }
 }
 
+async function updateLastSeenAt(userId) {
+  try {
+    const updatedUser = await prisma.user.update({
+      where: {
+        id: Number(userId),
+      },
+      data: {
+        lastSeenAt: new Date(),
+      },
+    });
+
+    return updatedUser;
+  } catch (err) {
+    console.error(err);
+    throw new Error(err);
+  }
+}
+
 async function createTakenUsername(previousUsername) {
   try {
     const takenUsername = await prisma.takenUsernames.create({
@@ -210,6 +228,7 @@ export {
   createUserFriends,
   makeUserFriends,
   updateUser,
+  updateLastSeenAt,
   createTakenUsername,
   findTakenUsername,
 };

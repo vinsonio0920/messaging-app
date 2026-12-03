@@ -6,6 +6,7 @@ import passport from "passport";
 import { authorizationRouter } from "./routes/authorizationRouter.js";
 import { userRouter } from "./routes/userRouter.js";
 import { chatRouter } from "./routes/chatRouter.js";
+import { checkLastSeenAt } from "./controllers/authorizationController.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use(
 app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(checkLastSeenAt);
 app.use("/", authorizationRouter);
 app.use("/users", userRouter);
 app.use("/chats", chatRouter);
