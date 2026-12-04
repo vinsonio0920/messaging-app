@@ -260,7 +260,9 @@ async function checkLastSeenAt(req, res, next) {
     }
     next();
   } catch (err) {
-    next(err);
+    // since this doesn't really break the application as a whole, we will just log the error and move on
+    console.error(`Check last seen at error: ${err}`);
+    next();
   }
 }
 

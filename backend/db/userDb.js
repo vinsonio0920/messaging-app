@@ -1,12 +1,58 @@
 import { prisma } from "../lib/prisma.js";
 import { findUserById } from "./authorizationDb.js";
 
+async function countUsers() {
+  try {
+    const usersCount = await prisma.user.count();
+
+    return usersCount;
+  } catch (err) {
+    console.error(err);
+    throw new Error(err);
+  }
+}
+
 async function findAllUsers() {
   try {
     const users = await prisma.user.findMany({
       omit: {
         password: true,
       },
+    });
+
+    return users;
+  } catch (err) {
+    console.error(err);
+    throw new Error(err);
+  }
+}
+
+async function findAllOnlineUsers() {
+  // find users that were last seen within 5 minutes for now
+  try {
+    const minuteThreshold = 5 * 60 * 1000; // 5 minutes
+    const latestDateInTime = new Date().getTime() - minuteThreshold;
+    const latestDate = new Date(latestDateInTime);
+
+    const onlineUsers = await prisma.user.findMany({
+      where: {
+        lastSeenAt: {
+          gt: latestDate,
+        },
+      },
+      take: 20,
+    });
+    return onlineUsers;
+  } catch (err) {
+    console.error(err);
+    throw new Error(err);
+  }
+}
+
+async function findUsers(take) {
+  try {
+    const users = await prisma.user.findMany({
+      take,
     });
 
     return users;
@@ -220,7 +266,10 @@ async function findTakenUsername(username) {
 }
 
 export {
+  countUsers,
   findAllUsers,
+  findAllOnlineUsers,
+  findUsers,
   findUserMutualFriends,
   findUserFriends,
   findOtherFriendRequesting,

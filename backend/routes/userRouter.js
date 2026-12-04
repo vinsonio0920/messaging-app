@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createFriendRequest,
+  getAllOnlineUsers,
   getAllUsers,
   getUser,
   getUserFriend,
@@ -15,6 +16,7 @@ import { upload } from "../lib/multer.js";
 const userRouter = Router();
 
 userRouter.get("/", getAllUsers);
+userRouter.get("/online", getAllOnlineUsers);
 userRouter.get("/:userId", verifyToken, getUser);
 userRouter.get("/:userId/info", verifyToken, getUserInfo);
 userRouter.put("/:userId", verifyToken, upload.single("profile"), putUser);

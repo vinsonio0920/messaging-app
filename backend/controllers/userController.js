@@ -3,6 +3,7 @@ import { createChat } from "../db/chatDb.js";
 import {
   createTakenUsername,
   createUserFriends,
+  findAllOnlineUsers,
   findAllUsers,
   findOtherFriendRequesting,
   findTakenUsername,
@@ -68,6 +69,21 @@ async function getAllUsers(req, res, next) {
       apiVersion: "1.0",
       status: "success",
       data: users,
+      errors: null,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getAllOnlineUsers(req, res, next) {
+  try {
+    const onlineUsers = await findAllOnlineUsers();
+
+    return res.json({
+      apiVersion: "1.0",
+      status: "success",
+      data: onlineUsers,
       errors: null,
     });
   } catch (err) {
@@ -335,6 +351,7 @@ async function createFriendRequest(req, res, next) {
 
 export {
   getAllUsers,
+  getAllOnlineUsers,
   getUser,
   getUserInfo,
   putUser,
