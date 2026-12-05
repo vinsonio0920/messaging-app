@@ -91,10 +91,8 @@ const validateSignUp = [
       const usernameExists = await findTakenUsername(value);
 
       if (usernameExists) {
-        console.log("ERRO");
         throw new Error("Username already in database");
       }
-      console.log("bruh");
 
       return true;
     })
@@ -253,7 +251,6 @@ async function checkLastSeenAt(req, res, next) {
     // if its been x minutes since the user's lastSeenAt was updated, update it!
     const minuteThreshold = 4 * 60 * 1000; // 4 minutes
     const timeElapsed = new Date().getTime() - lastSeenAt.getTime();
-    console.log(timeElapsed);
 
     if (timeElapsed >= minuteThreshold) {
       await updateLastSeenAt(userId);

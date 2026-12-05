@@ -1,5 +1,10 @@
 import { body, matchedData, validationResult } from "express-validator";
-import { createGroupChat, findAllChats, findChatById } from "../db/chatDb.js";
+import {
+  createGroupChat,
+  findAllChats,
+  findChatById,
+  findChats,
+} from "../db/chatDb.js";
 import {
   createMessage,
   deleteMessage,
@@ -60,6 +65,22 @@ async function getAllChats(req, res, next) {
       throw new Error("Signed in user's id doesn't match params user id.");
 
     const chats = await findAllChats(userId, jwtToken);
+
+    return res.json({
+      apiVersion: "1.0",
+      status: "success",
+      data: chats,
+      errors: null,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getChats(req, res, next) {
+  try {
+    const { take } = req.params;
+    const chats = await findChats(take);
 
     return res.json({
       apiVersion: "1.0",
@@ -342,6 +363,7 @@ async function deleteChatMessage(req, res, next) {
 
 export {
   getAllChats,
+  getChats,
   getAllChatMessages,
   postChatForm,
   postChatMessage,

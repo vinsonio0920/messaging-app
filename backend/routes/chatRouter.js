@@ -6,6 +6,7 @@ import {
   postChatMessage,
   putChatMessage,
   postChatForm,
+  getChats,
 } from "../controllers/chatController.js";
 import { verifyToken } from "../utils.js";
 import { upload } from "../lib/multer.js";
@@ -14,6 +15,7 @@ const chatRouter = Router();
 
 // createChat in userController.js, might refactor in the future.
 chatRouter.post("/", verifyToken, getAllChats);
+chatRouter.get("/take/:take", getChats);
 chatRouter.post("/form", verifyToken, postChatForm);
 chatRouter.post("/:chatId", verifyToken, getAllChatMessages);
 chatRouter.post(

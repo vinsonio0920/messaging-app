@@ -85,4 +85,25 @@ async function findAllChats(userId) {
   }
 }
 
-export { findChatById, createChat, createGroupChat, findAllChats };
+async function findChats(take) {
+  try {
+    const chats = await prisma.chat.findMany({
+      orderBy: {
+        lastMessageAt: "desc",
+      },
+      include: {
+        messages: {
+          take: 2,
+        },
+      },
+      take: Number(take),
+    });
+
+    return chats;
+  } catch (err) {
+    console.error(err);
+    throw new Error(err);
+  }
+}
+
+export { findChatById, createChat, createGroupChat, findAllChats, findChats };

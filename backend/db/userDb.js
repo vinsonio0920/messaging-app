@@ -52,7 +52,10 @@ async function findAllOnlineUsers() {
 async function findUsers(take) {
   try {
     const users = await prisma.user.findMany({
-      take,
+      orderBy: {
+        lastSeenAt: "desc",
+      },
+      take: Number(take),
     });
 
     return users;

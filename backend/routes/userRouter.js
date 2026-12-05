@@ -8,6 +8,8 @@ import {
   getUserFriends,
   getUserInfo,
   getUserMutualFriends,
+  getUsers,
+  getUsersCount,
   putUser,
 } from "../controllers/userController.js";
 import { verifyToken } from "../utils.js";
@@ -16,6 +18,8 @@ import { upload } from "../lib/multer.js";
 const userRouter = Router();
 
 userRouter.get("/", getAllUsers);
+userRouter.get("/count", getUsersCount);
+userRouter.get("/take/:take", getUsers);
 userRouter.get("/online", getAllOnlineUsers);
 userRouter.get("/:userId", verifyToken, getUser);
 userRouter.get("/:userId/info", verifyToken, getUserInfo);

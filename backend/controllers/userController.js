@@ -1,6 +1,7 @@
 import path from "path";
 import { createChat } from "../db/chatDb.js";
 import {
+  countUsers,
   createTakenUsername,
   createUserFriends,
   findAllOnlineUsers,
@@ -10,6 +11,7 @@ import {
   findUserFriendById,
   findUserFriends,
   findUserMutualFriends,
+  findUsers,
   makeUserFriends,
   updateUser,
 } from "../db/userDb.js";
@@ -61,6 +63,21 @@ const validateSettingsForm = [
     .withMessage("The username has already been taken"),
 ];
 
+async function getUsersCount(req, res, next) {
+  try {
+    const usersCount = await countUsers();
+
+    return res.json({
+      apiVersion: "1.0",
+      status: "success",
+      data: usersCount,
+      errors: null,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function getAllUsers(req, res, next) {
   try {
     const users = await findAllUsers();
@@ -84,6 +101,22 @@ async function getAllOnlineUsers(req, res, next) {
       apiVersion: "1.0",
       status: "success",
       data: onlineUsers,
+      errors: null,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getUsers(req, res, next) {
+  try {
+    const { take } = req.params;
+    const users = await findUsers(take);
+
+    return res.json({
+      apiVersion: "1.0",
+      status: "success",
+      data: users,
       errors: null,
     });
   } catch (err) {
@@ -350,8 +383,10 @@ async function createFriendRequest(req, res, next) {
 }
 
 export {
+  getUsersCount,
   getAllUsers,
   getAllOnlineUsers,
+  getUsers,
   getUser,
   getUserInfo,
   putUser,
