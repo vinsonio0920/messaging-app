@@ -62,4 +62,35 @@ const appLoader = async () => {
   }
 };
 
-export { appLoader };
+const homepageLoader = async () => {
+  try {
+    const onlineUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/online`;
+    const onlineUsersResponse = await fetch(onlineUsersUrl);
+    const onlineUsersResult = await onlineUsersResponse.json();
+
+    const usersTakeAmount = 20 - onlineUsersResult.data.length;
+    const takeUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/take/${usersTakeAmount}`;
+    const takeUsersResponse = await fetch(takeUsersUrl);
+    const takeUsersResult = await takeUsersResponse.json();
+
+    const homepageChatsUrl = `${import.meta.env.VITE_SERVER_URL}/chats/take/2`;
+    const homepageChatsResponse = await fetch(homepageChatsUrl);
+    const homepageChatsResult = await homepageChatsResponse.json();
+
+    const usersCountUrl = `${import.meta.env.VITE_SERVER_URL}/users/count`;
+    const usersCountResponse = await fetch(usersCountUrl);
+    const usersCountResult = await usersCountResponse.json();
+    console.log(usersCountResult);
+
+    return {
+      usersCount: usersCountResult.data,
+      onlineUsers: onlineUsersResult.data,
+      users: takeUsersResult.data,
+      chats: homepageChatsResult.data,
+    };
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+export { appLoader, homepageLoader };
