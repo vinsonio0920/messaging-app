@@ -69,7 +69,10 @@ const homepageLoader = async () => {
     const onlineUsersResult = await onlineUsersResponse.json();
 
     const usersTakeAmount = 20 - onlineUsersResult.data.length;
-    const takeUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/take/${usersTakeAmount}`;
+    const excludedUsers = onlineUsersResult.data
+      .map((user) => user.id)
+      .join(",");
+    const takeUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/take/${usersTakeAmount}/${excludedUsers}`;
     const takeUsersResponse = await fetch(takeUsersUrl);
     const takeUsersResult = await takeUsersResponse.json();
 

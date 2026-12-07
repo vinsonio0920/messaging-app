@@ -1,18 +1,133 @@
+import { Link, useLoaderData, useOutletContext } from "react-router";
 import { homepageEvent } from "../assets";
+import DOMPurify from "dompurify";
 import styles from "./Homepage.module.css";
 
-const Homepage = () => {
+const ChatOverview = ({ chat, user }) => {
+  const otherUser = chat.members?.find((member) => member.id !== user.id);
+
+  console.log(chat);
   return (
-    <>
-      <h1>Home. Testing timing is the key</h1>
-      <section className={styles.usersSection}></section>
+    <Link to={`/chats/${chat.id}`}>
+      <div className={styles.chatContainer}>
+        <header className={styles.chatHeader}>
+          {chat?.name ? (
+            <div className={styles.groupChatImage}>
+              {chat?.members
+                .filter((member) => member.id !== user.id)
+                .slice(0, 4)
+                .map((member) => (
+                  <img
+                    key={member.username}
+                    src={member.profile}
+                    alt={`${member.username}'s profile picture`}
+                    width="32"
+                  />
+                ))}
+            </div>
+          ) : (
+            <img
+              src={otherUser?.profile}
+              alt={`${otherUser?.username}'s profile picture`}
+              width="32"
+              className={styles.profilePicture}
+            />
+          )}
+          {chat?.name ? chat?.name : otherUser?.username}
+        </header>
+        <ul className={styles.messagesUl}>
+          {chat.messages.map((message) => (
+            <li key={message.id}>
+              <img
+                src={
+                  chat.members.find((member) => member.id === message.senderId)
+                    ?.profile
+                }
+                alt={`${chat.members.find((member) => member.id === message.senderId)?.username}'s profile picture`}
+                width="32"
+                className={`${styles.profilePicture}`}
+              />
+              <div className={styles.messageRight}>
+                <div>
+                  <div>
+                    <div className={styles.messageContent}>
+                      <div>
+                        {message.message && (
+                          <p className={styles.messageText}>
+                            {/* split the messages by newlines, then map them out */}
+                            {message.message
+                              .split("\r\n")
+                              .map((text, index) => (
+                                <span key={index}>
+                                  {DOMPurify.sanitize(text)}
+                                </span>
+                              ))}
+                          </p>
+                        )}
+                        {message.image && (
+                          <img
+                            src={message.image}
+                            alt="Image file"
+                            width="150"
+                            className={styles.messageImage}
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Link>
+  );
+};
+
+const Homepage = () => {
+  const { usersCount, onlineUsers, users, chats } = useLoaderData();
+  const user = useOutletContext();
+  return (
+    <div className={`${styles.homepageContainer} homepage`}>
+      <section className={styles.usersSection}>
+        <h2>Users</h2>
+        <p>
+          {usersCount} total users, {onlineUsers.length} online
+        </p>
+        <ul className={styles.usersList}>
+          {onlineUsers.map((user) => (
+            <li key={user.id}>
+              <img
+                src={user.profile}
+                width="40"
+                alt={`${user.username}'s profile picture`}
+                className={styles.profilePicture}
+              />
+              <p>{user.username}</p>
+              <p>online</p>
+            </li>
+          ))}
+          {users.map((user) => (
+            <li key={user.id}>
+              <img
+                src={user.profile}
+                width="40"
+                alt={`${user.username}'s profile picture`}
+                className={styles.profilePicture}
+              />
+              <p>{user.username}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className={styles.eventSection}>
         <img
           width="400"
           src={homepageEvent}
           alt="Three people in business smart outfits talking to each other."
         />
-        <p>MessageCon 2026</p>
+        <h2>MessageCon 2026</h2>
         <p>
           MessageCon pioneers and synergizes next-gen messaging technology and
           ecosystems to empower global connection. Let's connect the world
@@ -21,11 +136,15 @@ const Homepage = () => {
       </section>
       <section className={styles.chatsSection}>
         {/* get the two most recent chats, also account for none or just one chat */}
+        <h2>Suggested Chats</h2>
+        {chats.map((chat) => (
+          <ChatOverview key={chat.id} chat={chat} user={user} />
+        ))}
       </section>
       <ul className={styles.friendsOnline}>
         <li>Friends currently online5</li>
       </ul>
-    </>
+    </div>
   );
 };
 
