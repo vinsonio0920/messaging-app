@@ -72,7 +72,7 @@ const SignUp = () => {
                 name="username"
                 className={formErrors["username"] ? styles.invalid : null}
                 minLength="3"
-                maxLength="64"
+                maxLength="30"
                 required
               />
               {formErrors["username"] ? (

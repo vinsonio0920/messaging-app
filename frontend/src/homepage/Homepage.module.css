@@ -1,3 +1,66 @@
+.homepageContainer h1,
+.homepageContainer h2 {
+  font-weight: 600;
+}
+
 .homepageContainer {
-  overflow: auto;
+  padding: 0 1rem;
+}
+
+.homepageContainer h2 {
+  margin-bottom: 0;
+}
+
+.usersList {
+  width: 100%;
+  max-width: 100%;
+}
+
+.usersCount {
+  font-size: 0.9rem;
+  color: #626262;
+  margin-top: 0.5rem;
+}
+
+.usersList li {
+  display: flex;
+  align-items: center;
+  text-align: justify;
+  margin-bottom: 0.75rem;
+}
+
+.profilePicture {
+  display: block;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: 0.75rem;
+}
+
+.profileContainer {
+  position: relative;
+}
+
+.onlineIcon {
+  position: absolute;
+  bottom: 0;
+  right: 0.6rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: rgb(17, 175, 17);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.userText p {
+  font-size: clamp(0.9rem, 4.5vw, 1rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.eventImage {
+  width: 100%;
 }

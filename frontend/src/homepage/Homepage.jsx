@@ -5,8 +5,6 @@ import styles from "./Homepage.module.css";
 
 const ChatOverview = ({ chat, user }) => {
   const otherUser = chat.members?.find((member) => member.id !== user.id);
-
-  console.log(chat);
   return (
     <Link to={`/chats/${chat.id}`}>
       <div className={styles.chatContainer}>
@@ -92,20 +90,24 @@ const Homepage = () => {
     <div className={`${styles.homepageContainer} homepage`}>
       <section className={styles.usersSection}>
         <h2>Users</h2>
-        <p>
+        <p className={styles.usersCount}>
           {usersCount} total users, {onlineUsers.length} online
         </p>
         <ul className={styles.usersList}>
           {onlineUsers.map((user) => (
             <li key={user.id}>
-              <img
-                src={user.profile}
-                width="40"
-                alt={`${user.username}'s profile picture`}
-                className={styles.profilePicture}
-              />
-              <p>{user.username}</p>
-              <p>online</p>
+              <div className={styles.profileContainer}>
+                <img
+                  src={user.profile}
+                  width="40"
+                  alt={`${user.username}'s profile picture`}
+                  className={styles.profilePicture}
+                />
+                <span className={styles.onlineIcon} />
+              </div>
+              <div className={styles.userText}>
+                <p>{user.username}</p>
+              </div>
             </li>
           ))}
           {users.map((user) => (
@@ -116,16 +118,19 @@ const Homepage = () => {
                 alt={`${user.username}'s profile picture`}
                 className={styles.profilePicture}
               />
-              <p>{user.username}</p>
+              <div className={styles.userText}>
+                <p>{user.username}</p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
       <section className={styles.eventSection}>
         <img
-          width="400"
+          width="200"
           src={homepageEvent}
           alt="Three people in business smart outfits talking to each other."
+          className={styles.eventImage}
         />
         <h2>MessageCon 2026</h2>
         <p>

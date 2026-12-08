@@ -440,6 +440,9 @@
   margin-left: 0;
   overflow: clip;
 }
+.mainContent:has(:global(.homepage)) {
+  overflow: auto;
+}
 
 @media (min-width: 500px) {
   /* sidebar closed */

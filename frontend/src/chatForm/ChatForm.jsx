@@ -196,7 +196,6 @@ const ChatForm = ({ user, setShowChatForm, setShowFormOverlay }) => {
               name="type"
               value="chat"
               className={styles.submitButton}
-              disabled={disableButton}
             >
               Send Request
             </button>
