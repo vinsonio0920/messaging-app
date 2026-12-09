@@ -31,8 +31,8 @@ const validateSettingsForm = [
     .notEmpty()
     .withMessage(`Username ${requiredErr}`)
     .bail()
-    .isLength({ min: 3, max: 64 })
-    .withMessage(`Username ${lengthErr(3, 64)}`)
+    .isLength({ min: 3, max: 30 })
+    .withMessage(`Username ${lengthErr(3, 30)}`)
     .bail()
     .custom((value) => !/\s/.test(value))
     .withMessage("Username must not contain any spaces")
@@ -110,8 +110,12 @@ async function getAllOnlineUsers(req, res, next) {
 
 async function getUsers(req, res, next) {
   try {
-    const { take } = req.params;
-    const users = await findUsers(take);
+    const { take, excludedUsers } = req.params;
+    const formattedExcludedUsers = excludedUsers
+      .split(",")
+      .map((id) => Number(id));
+
+    const users = await findUsers(take, formattedExcludedUsers);
 
     return res.json({
       apiVersion: "1.0",

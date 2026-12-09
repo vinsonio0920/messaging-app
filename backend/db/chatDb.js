@@ -93,8 +93,12 @@ async function findChats(take) {
       },
       include: {
         messages: {
-          take: 2,
+          orderBy: {
+            date: "desc",
+          },
+          take: 3,
         },
+        members: true,
       },
       take: Number(take),
     });

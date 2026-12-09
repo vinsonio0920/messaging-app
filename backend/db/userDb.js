@@ -49,9 +49,14 @@ async function findAllOnlineUsers() {
   }
 }
 
-async function findUsers(take) {
+async function findUsers(take, excludedUsers) {
   try {
     const users = await prisma.user.findMany({
+      where: {
+        id: {
+          notIn: excludedUsers,
+        },
+      },
       orderBy: {
         lastSeenAt: "desc",
       },

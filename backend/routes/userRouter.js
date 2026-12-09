@@ -19,7 +19,7 @@ const userRouter = Router();
 
 userRouter.get("/", getAllUsers);
 userRouter.get("/count", getUsersCount);
-userRouter.get("/take/:take", getUsers);
+userRouter.get("/take/:take/:excludedUsers", getUsers);
 userRouter.get("/online", getAllOnlineUsers);
 userRouter.get("/:userId", verifyToken, getUser);
 userRouter.get("/:userId/info", verifyToken, getUserInfo);
