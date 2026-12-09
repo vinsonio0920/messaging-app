@@ -94,6 +94,32 @@ const Homepage = () => {
   const user = useOutletContext();
   return (
     <div className={`${styles.homepageContainer} homepage`}>
+      <section className={styles.eventSection}>
+        <img
+          width="200"
+          src={homepageEvent}
+          alt="Three people in business smart outfits talking to each other."
+          className={styles.eventImage}
+        />
+        <p className={styles.eventPara}>
+          <bold>Event</bold>
+        </p>
+        <div className={styles.eventTextContainer}>
+          <h2>MessageCon 2026</h2>
+          <p>
+            MessageCon pioneers and synergizes next-gen messaging technology and
+            ecosystems to empower global connection.{" "}
+            <span>Let's connect the world together™!</span>
+          </p>
+        </div>
+      </section>
+      <section className={styles.chatsSection}>
+        {/* get the two most recent chats, also account for none or just one chat */}
+        <h2>Suggested Chats</h2>
+        {chats.map((chat) => (
+          <ChatOverview key={chat.id} chat={chat} user={user} />
+        ))}
+      </section>
       <section className={styles.usersSection}>
         <h2>Users</h2>
         <p className={styles.usersCount}>
@@ -130,27 +156,6 @@ const Homepage = () => {
             </li>
           ))}
         </ul>
-      </section>
-      <section className={styles.eventSection}>
-        <img
-          width="200"
-          src={homepageEvent}
-          alt="Three people in business smart outfits talking to each other."
-          className={styles.eventImage}
-        />
-        <h2>MessageCon 2026</h2>
-        <p>
-          MessageCon pioneers and synergizes next-gen messaging technology and
-          ecosystems to empower global connection. Let's connect the world
-          together™!
-        </p>
-      </section>
-      <section className={styles.chatsSection}>
-        {/* get the two most recent chats, also account for none or just one chat */}
-        <h2>Suggested Chats</h2>
-        {chats.map((chat) => (
-          <ChatOverview key={chat.id} chat={chat} user={user} />
-        ))}
       </section>
     </div>
   );

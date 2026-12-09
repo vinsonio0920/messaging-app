@@ -8,7 +8,12 @@
   font-size: 1rem;
 }
 
-.homepageContainer {
+.homepageContainer section {
+  margin-bottom: 4rem;
+}
+
+.homepageContainer section:not(.eventSection),
+.eventTextContainer {
   padding: 0 1rem;
 }
 
@@ -71,6 +76,52 @@
 
 .eventImage {
   width: 100%;
+}
+
+/* event */
+
+.eventSection {
+  position: relative;
+  margin-bottom: 2rem !important;
+
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.eventImage {
+  height: 20rem;
+  object-fit: cover;
+}
+
+.eventSection h2 {
+  font-size: clamp(1.6rem, 8vw, 2.5rem);
+  margin-bottom: 0;
+}
+
+.eventPara {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  margin: 0;
+}
+
+.eventTextContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding-bottom: 0.5rem;
+}
+
+.eventTextContainer p {
+  margin-top: 0.5rem;
+}
+
+.eventTextContainer span {
+  display: none;
 }
 
 /* chats */
@@ -291,4 +342,10 @@
 
 .isUsersMessage .messageImage {
   margin-left: auto;
+}
+
+@media (min-width: 400px) {
+  .eventTextContainer span {
+    display: inline;
+  }
 }
