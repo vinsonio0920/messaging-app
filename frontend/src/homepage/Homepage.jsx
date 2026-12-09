@@ -5,6 +5,9 @@ import styles from "./Homepage.module.css";
 
 const ChatOverview = ({ chat, user }) => {
   const otherUser = chat.members?.find((member) => member.id !== user.id);
+  // place newest messages at bottom instead of top
+  const reversedMessages = chat.messages.toReversed();
+
   return (
     <Link to={`/chats/${chat.id}`}>
       <div className={styles.chatContainer}>
@@ -31,11 +34,14 @@ const ChatOverview = ({ chat, user }) => {
               className={styles.profilePicture}
             />
           )}
-          {chat?.name ? chat?.name : otherUser?.username}
+          <h3>{chat?.name ? chat?.name : otherUser?.username}</h3>
         </header>
         <ul className={styles.messagesUl}>
-          {chat.messages.map((message) => (
-            <li key={message.id}>
+          {reversedMessages.map((message) => (
+            <li
+              className={`${styles.messageLi} ${styles.groupedMessage} ${message.senderId === user.id ? styles.isUsersMessage : ""}`}
+              key={message.id}
+            >
               <img
                 src={
                   chat.members.find((member) => member.id === message.senderId)
@@ -146,9 +152,6 @@ const Homepage = () => {
           <ChatOverview key={chat.id} chat={chat} user={user} />
         ))}
       </section>
-      <ul className={styles.friendsOnline}>
-        <li>Friends currently online5</li>
-      </ul>
     </div>
   );
 };
