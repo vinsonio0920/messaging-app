@@ -102,7 +102,7 @@ const Homepage = () => {
           className={styles.eventImage}
         />
         <p className={styles.eventPara}>
-          <bold>Event</bold>
+          <strong>Event</strong>
         </p>
         <div className={styles.eventTextContainer}>
           <h2>MessageCon 2026</h2>

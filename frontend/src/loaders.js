@@ -83,7 +83,6 @@ const homepageLoader = async () => {
     const usersCountUrl = `${import.meta.env.VITE_SERVER_URL}/users/count`;
     const usersCountResponse = await fetch(usersCountUrl);
     const usersCountResult = await usersCountResponse.json();
-    console.log(usersCountResult);
 
     return {
       usersCount: usersCountResult.data,
