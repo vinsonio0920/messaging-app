@@ -369,6 +369,7 @@
 
   .eventImage {
     border-radius: var(--standard-border-radius);
+    object-position: center 10%;
   }
 
   .usersList {
@@ -377,5 +378,83 @@
     grid-template-rows: repeat(auto-fit, 1fr);
     column-gap: 0.75rem;
     justify-content: space-between;
+  }
+}
+
+@media (min-width: 1000px) {
+  .homepageContainer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "event users"
+      "chats users";
+    column-gap: 1rem;
+  }
+
+  .eventSection {
+    grid-area: event;
+    margin: 1rem 1rem 0 1rem;
+  }
+
+  .eventImage {
+    height: 20rem;
+  }
+
+  .eventTextContainer {
+    bottom: 2rem;
+  }
+
+  .eventTextContainer p {
+    max-width: 50ch;
+  }
+
+  .chatsSection {
+    grid-area: chats;
+    margin: -2rem 1rem 0 1rem !important;
+    /* viewport height - mainContent margin - event section height */
+    max-height: calc(100vh - 2.5rem - 25.375rem);
+  }
+
+  .chatsSection h2 {
+    margin-top: 0;
+  }
+
+  .chatsContainer {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .chatsContainer a {
+    flex: 1;
+  }
+
+  .chatsContainer .chatContainer {
+    display: flex;
+    flex-direction: column;
+    height: 52vh;
+  }
+
+  .chatContainer .messagesUl {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .usersSection {
+    grid-area: users;
+    border: none;
+    margin: 0 !important;
+    width: clamp(300px, 27vw, 350px);
+    /* height of viewport - mainContent margins */
+    height: calc(100vh - 2.5rem);
+    overflow: auto;
+  }
+
+  .usersList {
+    display: block;
+  }
+
+  .usersList li:last-child {
+    margin-bottom: 0;
   }
 }

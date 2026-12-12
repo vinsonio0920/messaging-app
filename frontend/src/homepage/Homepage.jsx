@@ -116,9 +116,11 @@ const Homepage = () => {
       <section className={styles.chatsSection}>
         {/* get the two most recent chats, also account for none or just one chat */}
         <h2>Suggested Chats</h2>
-        {chats.map((chat) => (
-          <ChatOverview key={chat.id} chat={chat} user={user} />
-        ))}
+        <div className={styles.chatsContainer}>
+          {chats.map((chat) => (
+            <ChatOverview key={chat.id} chat={chat} user={user} />
+          ))}
+        </div>
       </section>
       <section className={styles.usersSection}>
         <h2>Users</h2>
