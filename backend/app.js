@@ -3,12 +3,20 @@ import expressSession from "express-session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import { prisma } from "./lib/prisma.js";
 import passport from "passport";
+import cors from "cors";
 import { authorizationRouter } from "./routes/authorizationRouter.js";
 import { userRouter } from "./routes/userRouter.js";
 import { chatRouter } from "./routes/chatRouter.js";
 import { checkLastSeenAt } from "./controllers/authorizationController.js";
 
 const app = express();
+
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    optionsSuccessStatus: 200,
+  }),
+);
 
 app.use(
   expressSession({
