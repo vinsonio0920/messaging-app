@@ -7,7 +7,7 @@ import {
 } from "./actions.js";
 import { App } from "./App.jsx";
 import { Chat } from "./chat/Chat.jsx";
-import { ErrorPage } from "./errorPage/errorPage.jsx";
+import { ErrorPage } from "./errorPage/ErrorPage.jsx";
 import { Homepage } from "./homepage/Homepage.jsx";
 import { appLoader, homepageLoader } from "./loaders.js";
 import { Settings } from "./settings/Settings.jsx";
