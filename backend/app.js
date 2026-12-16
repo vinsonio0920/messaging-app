@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import expressSession from "express-session";
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
@@ -10,8 +11,6 @@ import { chatRouter } from "./routes/chatRouter.js";
 import { checkLastSeenAt } from "./controllers/authorizationController.js";
 
 const app = express();
-
-// jwt verify error fix1
 
 app.use(
   cors({

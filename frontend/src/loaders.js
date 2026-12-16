@@ -59,7 +59,6 @@ const appLoader = async () => {
       };
     }
   } catch (error) {
-    console.log("bruv");
     console.error(error);
   }
 };
