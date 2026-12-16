@@ -11,6 +11,8 @@ import { checkLastSeenAt } from "./controllers/authorizationController.js";
 
 const app = express();
 
+// jwt verify error fix1
+
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,

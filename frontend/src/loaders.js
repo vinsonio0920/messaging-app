@@ -16,7 +16,8 @@ const appLoader = async () => {
     const checkResult = await checkResponse.json();
 
     // if jwtToken is not valid, redirect user to the sign up page
-    if (!checkResult) return redirect("/sign-in");
+    if (!checkResult || checkResult.status !== "success")
+      return redirect("/sign-in");
 
     // return the user info (excluding password)
     const userId = localStorage.getItem("userId");
@@ -58,6 +59,7 @@ const appLoader = async () => {
       };
     }
   } catch (error) {
+    console.log("bruv");
     console.error(error);
   }
 };

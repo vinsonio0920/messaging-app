@@ -100,16 +100,20 @@ const validateSignUp = [
 ];
 
 async function checkAuthentication(req, res) {
-  const { jwtToken } = req.body;
+  try {
+    const { jwtToken } = req.body;
 
-  jwt.verify(jwtToken, process.env.SECRET, function (err, decoded) {
-    if (err) {
-      console.error(err);
-      return res.json(false);
-    }
+    jwt.verify(jwtToken, process.env.SECRET, function (err, decoded) {
+      if (err) {
+        console.error(err);
+        return res.json(false);
+      }
 
-    return res.json(decoded.user);
-  });
+      return res.json(decoded.user);
+    });
+  } catch {
+    next(err);
+  }
 }
 
 const postSignUp = [
