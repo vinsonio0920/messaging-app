@@ -1,4 +1,4 @@
-import path from "path";
+import path, { format } from "path";
 import { createChat } from "../db/chatDb.js";
 import {
   countUsers,
@@ -111,9 +111,10 @@ async function getAllOnlineUsers(req, res, next) {
 async function getUsers(req, res, next) {
   try {
     const { take, excludedUsers } = req.params;
-    const formattedExcludedUsers = excludedUsers
-      .split(",")
-      .map((id) => Number(id));
+    const formattedExcludedUsers =
+      excludedUsers === "none"
+        ? []
+        : excludedUsers.split(",").map((id) => Number(id));
 
     const users = await findUsers(take, formattedExcludedUsers);
 

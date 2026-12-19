@@ -16,8 +16,7 @@ const appLoader = async () => {
     const checkResult = await checkResponse.json();
 
     // if jwtToken is not valid, redirect user to the sign up page
-    if (!checkResult || checkResult.status !== "success")
-      return redirect("/sign-in");
+    if (!checkResult) return redirect("/sign-in");
 
     // return the user info (excluding password)
     const userId = localStorage.getItem("userId");
@@ -73,7 +72,7 @@ const homepageLoader = async () => {
     const excludedUsers = onlineUsersResult.data
       .map((user) => user.id)
       .join(",");
-    const takeUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/take/${usersTakeAmount}/${excludedUsers}`;
+    const takeUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/take/${usersTakeAmount}/${excludedUsers || "none"}`;
     const takeUsersResponse = await fetch(takeUsersUrl);
     const takeUsersResult = await takeUsersResponse.json();
 
