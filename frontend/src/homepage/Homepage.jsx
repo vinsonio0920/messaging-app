@@ -92,6 +92,7 @@ const ChatOverview = ({ chat, user }) => {
 const Homepage = () => {
   const { usersCount, onlineUsers, users, chats } = useLoaderData();
   const user = useOutletContext();
+
   return (
     <div className={`${styles.homepageContainer} homepage`}>
       <section className={styles.eventSection}>
@@ -114,13 +115,18 @@ const Homepage = () => {
         </div>
       </section>
       <section className={styles.chatsSection}>
-        {/* get the two most recent chats, also account for none or just one chat */}
         <h2>Suggested Chats</h2>
-        <div className={styles.chatsContainer}>
-          {chats.map((chat) => (
-            <ChatOverview key={chat.id} chat={chat} user={user} />
-          ))}
-        </div>
+        {chats.length === 0 ? (
+          <div className={styles.emptyChatsContainer}>
+            <p>No chats right now</p>
+          </div>
+        ) : (
+          <div className={styles.chatsContainer}>
+            {chats.map((chat) => (
+              <ChatOverview key={chat.id} chat={chat} user={user} />
+            ))}
+          </div>
+        )}
       </section>
       <section className={styles.usersSection}>
         <h2>Users</h2>

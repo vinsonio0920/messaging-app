@@ -91,6 +91,8 @@ const MessageForm = ({ user }) => {
     disableButton = false;
   }
 
+  console.log(usersList);
+
   // fetch all users
   useEffect(() => {
     async function fetchUserData() {
