@@ -91,8 +91,6 @@ const MessageForm = ({ user }) => {
     disableButton = false;
   }
 
-  console.log(usersList);
-
   // fetch all users
   useEffect(() => {
     async function fetchUserData() {
@@ -202,7 +200,7 @@ const MessageForm = ({ user }) => {
               ))}
             </ul>
           ) : (
-            !error && <p>No users found</p>
+            !error && usersList?.length !== 0 && <p>No users found</p>
           )}
           <div>
             <button
