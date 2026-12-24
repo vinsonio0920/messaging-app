@@ -15,7 +15,7 @@ const chatRouter = Router();
 
 // createChat in userController.js, might refactor in the future.
 chatRouter.post("/", verifyToken, getAllChats);
-chatRouter.get("/take/:take", getChats);
+chatRouter.get("/take/:take/user/:userId", getChats);
 chatRouter.post("/form", verifyToken, postChatForm);
 chatRouter.post("/:chatId", verifyToken, getAllChatMessages);
 chatRouter.post(

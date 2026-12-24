@@ -150,6 +150,11 @@
   margin-top: 0;
 }
 
+.chatsContainer a:nth-child(2) {
+  display: block;
+  margin-top: 2.5rem;
+}
+
 .emptyChatsContainer {
   display: flex;
   align-items: center;
@@ -161,6 +166,7 @@
 }
 
 .emptyChatsContainer p {
+  text-align: center;
   color: #626262;
 }
 
@@ -175,6 +181,7 @@
 }
 
 .emptyMessagesPara {
+  text-align: center;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -456,9 +463,6 @@
     margin-top: 0;
   }
 
-  .emptyChatsContainer {
-  }
-
   .chatsContainer {
     display: flex;
     gap: 1rem;
@@ -466,6 +470,10 @@
 
   .chatsContainer a {
     flex: 1;
+  }
+
+  .chatsContainer a:nth-child(2) {
+    margin: 0;
   }
 
   .chatsContainer .chatContainer {

@@ -79,8 +79,8 @@ async function getAllChats(req, res, next) {
 
 async function getChats(req, res, next) {
   try {
-    const { take } = req.params;
-    const chats = await findChats(take);
+    const { take, userId } = req.params;
+    const chats = await findChats(take, userId);
 
     return res.json({
       apiVersion: "1.0",

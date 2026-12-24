@@ -85,9 +85,16 @@ async function findAllChats(userId) {
   }
 }
 
-async function findChats(take) {
+async function findChats(take, userId) {
   try {
     const chats = await prisma.chat.findMany({
+      where: {
+        members: {
+          some: {
+            id: Number(userId),
+          },
+        },
+      },
       orderBy: {
         lastMessageAt: "desc",
       },

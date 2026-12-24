@@ -64,6 +64,9 @@ const appLoader = async () => {
 
 const homepageLoader = async () => {
   try {
+    const userId = localStorage.getItem("userId");
+    if (!userId) return redirect("/sign-in");
+
     const onlineUsersUrl = `${import.meta.env.VITE_SERVER_URL}/users/online`;
     const onlineUsersResponse = await fetch(onlineUsersUrl);
     const onlineUsersResult = await onlineUsersResponse.json();
@@ -76,7 +79,7 @@ const homepageLoader = async () => {
     const takeUsersResponse = await fetch(takeUsersUrl);
     const takeUsersResult = await takeUsersResponse.json();
 
-    const homepageChatsUrl = `${import.meta.env.VITE_SERVER_URL}/chats/take/2`;
+    const homepageChatsUrl = `${import.meta.env.VITE_SERVER_URL}/chats/take/2/user/${userId}`;
     const homepageChatsResponse = await fetch(homepageChatsUrl);
     const homepageChatsResult = await homepageChatsResponse.json();
 
