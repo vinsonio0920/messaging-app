@@ -1,7 +1,6 @@
 .homepageContainer {
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 .homepageContainer h1,
@@ -151,10 +150,6 @@
   margin-top: 0;
 }
 
-.chatsContainer,
-.emptyChatsContainer {
-}
-
 .emptyChatsContainer {
   display: flex;
   align-items: center;
@@ -165,10 +160,26 @@
   height: calc(100% - 2.25rem - 1rem);
 }
 
+.emptyChatsContainer p {
+  color: #626262;
+}
+
 .chatContainer {
   border: 1px solid #e8e8e8;
   border-radius: var(--standard-border-radius);
-  margin-bottom: 1rem;
+  min-height: 25rem;
+}
+
+.chatContainer:has(.emptyMessagesPara) {
+  position: relative;
+}
+
+.emptyMessagesPara {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #626262;
 }
 
 .chatHeader {

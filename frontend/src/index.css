@@ -66,8 +66,9 @@ input[type="password"] {
 }
 
 input.invalid {
+  background-color: #ffeaea;
   border: 1px solid #ff0000;
-  background-color: #ffe3e3;
+  box-shadow: rgba(255, 0, 0, 0.2) 0px 2px 8px 0px;
 }
 
 button:hover {

@@ -36,54 +36,59 @@ const ChatOverview = ({ chat, user }) => {
           )}
           <h3>{chat?.name ? chat?.name : otherUser?.username}</h3>
         </header>
-        <ul className={styles.messagesUl}>
-          {reversedMessages.map((message) => (
-            <li
-              className={`${styles.messageLi} ${styles.groupedMessage} ${message.senderId === user.id ? styles.isUsersMessage : ""}`}
-              key={message.id}
-            >
-              <img
-                src={
-                  chat.members.find((member) => member.id === message.senderId)
-                    ?.profile
-                }
-                alt={`${chat.members.find((member) => member.id === message.senderId)?.username}'s profile picture`}
-                width="32"
-                className={`${styles.profilePicture}`}
-              />
-              <div className={styles.messageRight}>
-                <div>
+        {chat.messages.length === 0 ? (
+          <p className={styles.emptyMessagesPara}>No messages yet</p>
+        ) : (
+          <ul className={styles.messagesUl}>
+            {reversedMessages.map((message) => (
+              <li
+                className={`${styles.messageLi} ${styles.groupedMessage} ${message.senderId === user.id ? styles.isUsersMessage : ""}`}
+                key={message.id}
+              >
+                <img
+                  src={
+                    chat.members.find(
+                      (member) => member.id === message.senderId,
+                    )?.profile
+                  }
+                  alt={`${chat.members.find((member) => member.id === message.senderId)?.username}'s profile picture`}
+                  width="32"
+                  className={`${styles.profilePicture}`}
+                />
+                <div className={styles.messageRight}>
                   <div>
-                    <div className={styles.messageContent}>
-                      <div>
-                        {message.message && (
-                          <p className={styles.messageText}>
-                            {/* split the messages by newlines, then map them out */}
-                            {message.message
-                              .split("\r\n")
-                              .map((text, index) => (
-                                <span key={index}>
-                                  {DOMPurify.sanitize(text)}
-                                </span>
-                              ))}
-                          </p>
-                        )}
-                        {message.image && (
-                          <img
-                            src={message.image}
-                            alt="Image file"
-                            width="150"
-                            className={styles.messageImage}
-                          />
-                        )}
+                    <div>
+                      <div className={styles.messageContent}>
+                        <div>
+                          {message.message && (
+                            <p className={styles.messageText}>
+                              {/* split the messages by newlines, then map them out */}
+                              {message.message
+                                .split("\r\n")
+                                .map((text, index) => (
+                                  <span key={index}>
+                                    {DOMPurify.sanitize(text)}
+                                  </span>
+                                ))}
+                            </p>
+                          )}
+                          {message.image && (
+                            <img
+                              src={message.image}
+                              alt="Image file"
+                              width="150"
+                              className={styles.messageImage}
+                            />
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Link>
   );
