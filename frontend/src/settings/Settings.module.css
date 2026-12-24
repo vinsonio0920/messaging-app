@@ -274,7 +274,9 @@
   }
 
   .formErrorContainer p {
-    margin-top: 3rem;
+    position: relative;
+    top: 3rem;
+    margin: 0;
   }
 }
 
@@ -282,9 +284,5 @@
   .buttonsContainer {
     gap: 4rem;
     max-width: 32.5rem;
-  }
-
-  .formErrorContainer p {
-    margin-top: 3.5rem;
   }
 }

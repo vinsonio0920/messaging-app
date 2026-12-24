@@ -1,4 +1,4 @@
-import path, { format } from "path";
+import path from "path";
 import { createChat } from "../db/chatDb.js";
 import {
   countUsers,
@@ -49,7 +49,8 @@ const validateSettingsForm = [
     )
     .withMessage(
       "Username must start and end with a letter or number, cannot have two symbols in a row (like .., --, ._), and cannot end with a domain extension (.com)",
-    )
+    ),
+  /*
     .bail()
     .custom(async (value) => {
       const usernameExists = await findTakenUsername(value);
@@ -61,6 +62,7 @@ const validateSettingsForm = [
       return true;
     })
     .withMessage("The username has already been taken"),
+    */
 ];
 
 async function getUsersCount(req, res, next) {
@@ -192,6 +194,27 @@ const putUser = [
       });
     }
 
+    // username check (with no username change edge case)
+    const usernameExists = await findTakenUsername(req.body.username);
+    const userInfo = await findUserInfoById(req.params.userId);
+
+    const sameUsername =
+      userInfo.username.toLowerCase() === req.body.username.toLowerCase();
+    if (!sameUsername && usernameExists)
+      return res.status(400).json({
+        apiVersion: "1.0",
+        status: "error",
+        data: {
+          ...req.body,
+        },
+        errors: [
+          {
+            path: "username",
+            msg: "Username has already been taken",
+          },
+        ],
+      });
+
     const { userId } = req.params;
     const { username } = matchedData(req);
     const { originalProfile, makeDefaultProfile, previousUsername } = req.body;
@@ -263,11 +286,11 @@ const putUser = [
       const updatedUser = await updateUser(
         userId,
         profileUrl,
-        username,
+        sameUsername ? undefined : username,
         previousUsername,
       );
       // add username to the list of taken usernames
-      await createTakenUsername(previousUsername);
+      if (!sameUsername) await createTakenUsername(previousUsername);
 
       return res.json({
         apiVersion: "1.0",
