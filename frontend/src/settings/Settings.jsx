@@ -125,7 +125,11 @@ const Settings = () => {
         <h1>Profile Settings</h1>
         <p>Update your picture and username</p>
       </div>
-      <fetcher.Form method="PUT" className={styles.settingsForm}>
+      <fetcher.Form
+        method="PUT"
+        className={styles.settingsForm}
+        autoComplete="off"
+      >
         <div className={styles.fieldsContainer}>
           <div>
             <div className={styles.fieldContainer}>

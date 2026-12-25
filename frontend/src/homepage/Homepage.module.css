@@ -162,7 +162,7 @@
   border: 1px solid #e8e8e8;
   border-radius: var(--standard-border-radius);
   /* parent height - heading height - random styling value */
-  height: calc(100% - 2.25rem - 1rem);
+  min-height: 25rem;
 }
 
 .emptyChatsContainer p {
