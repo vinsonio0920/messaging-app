@@ -468,6 +468,10 @@
     gap: 1rem;
   }
 
+  .emptyChatsContainer {
+    height: calc(100% - 2.25rem - 1rem);
+  }
+
   .chatsContainer a {
     flex: 1;
   }
