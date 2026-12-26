@@ -65,7 +65,7 @@ function checkUsernameCanUpdate(date) {
   dayAfterDate.setUTCDate(date.getUTCDate() + 1);
   dayAfterDate.setUTCHours(0, 0, 0, 0);
 
-  if (currentDate == dayAfterDate) {
+  if (currentDate.getTime() === dayAfterDate.getTime()) {
     // the cooldown has passed and the user can change their username
     return true;
   } else {
