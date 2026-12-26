@@ -58,11 +58,15 @@ function getFilePathFromPublicUrl(publicUrl) {
 }
 
 function checkUsernameCanUpdate(date) {
-  const cooldown = 24 * 60 * 60 * 1000; // 1 day (24 hours)
+  // resets at utc new day
   const currentDate = new Date();
-  const minimumDate = date.getTime() + cooldown;
+  currentDate.setUTCHours(0, 0, 0, 0);
+  const dayAfterDate = new Date();
+  dayAfterDate.setUTCDate(date.getUTCDate() + 1);
+  dayAfterDate.setUTCHours(0, 0, 0, 0);
 
-  if (currentDate.getTime() >= minimumDate) {
+  if (currentDate == dayAfterDate) {
+    // the cooldown has passed and the user can change their username
     return true;
   } else {
     return false;

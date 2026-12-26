@@ -223,7 +223,7 @@ const putUser = [
         errors: [
           {
             path: "username",
-            msg: "Username can only be updated once every 24 hours",
+            msg: "Username can only be changed once every 24 hours",
           },
         ],
       });
