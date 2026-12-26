@@ -57,6 +57,18 @@ function getFilePathFromPublicUrl(publicUrl) {
   return decodeURIComponent(path);
 }
 
+function checkUsernameCanUpdate(date) {
+  const cooldown = 24 * 60 * 60 * 1000; // 1 day (24 hours)
+  const currentDate = new Date();
+  const minimumDate = date.getTime() + cooldown;
+
+  if (currentDate.getTime() >= minimumDate) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 export {
   requiredErr,
   lengthErr,
@@ -64,4 +76,5 @@ export {
   verifyToken,
   jwtUserIdMatches,
   getFilePathFromPublicUrl,
+  checkUsernameCanUpdate,
 };

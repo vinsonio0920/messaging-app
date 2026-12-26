@@ -16,6 +16,7 @@ import {
   updateUser,
 } from "../db/userDb.js";
 import {
+  checkUsernameCanUpdate,
   getFilePathFromPublicUrl,
   jwtUserIdMatches,
   lengthErr,
@@ -208,6 +209,25 @@ const putUser = [
         ],
       });
 
+    // check username update cooldown (bypass if same username)
+    const canUpdateUsername = checkUsernameCanUpdate(
+      userInfo.usernameLastUpdated,
+    );
+    if (!sameUsername && !canUpdateUsername)
+      return res.status(400).json({
+        apiVersion: "1.0",
+        status: "error",
+        data: {
+          ...req.body,
+        },
+        errors: [
+          {
+            path: "username",
+            msg: "Username can only be updated once every 24 hours",
+          },
+        ],
+      });
+
     const { userId } = req.params;
     const { username } = matchedData(req);
     const { originalProfile, makeDefaultProfile, previousUsername } = req.body;
@@ -281,6 +301,7 @@ const putUser = [
         profileUrl,
         sameUsername ? undefined : username,
         previousUsername,
+        sameUsername ? undefined : new Date(),
       );
       // add username to the list of taken usernames
       if (!sameUsername) await createTakenUsername(previousUsername);

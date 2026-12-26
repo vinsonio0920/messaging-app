@@ -200,7 +200,13 @@ async function makeUserFriends(useFriends1Id, userFriends2Id) {
   }
 }
 
-async function updateUser(userId, profileUrl, username, previousUsername) {
+async function updateUser(
+  userId,
+  profileUrl,
+  username,
+  previousUsername,
+  usernameLastUpdated,
+) {
   try {
     const updatedUser = await prisma.user.update({
       where: {
@@ -212,6 +218,7 @@ async function updateUser(userId, profileUrl, username, previousUsername) {
         previousUsernames: {
           push: previousUsername,
         },
+        usernameLastUpdated,
       },
     });
 
