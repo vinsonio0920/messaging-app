@@ -50,19 +50,6 @@ const validateSettingsForm = [
     .withMessage(
       "Username must start and end with a letter or number, cannot have two symbols in a row (like .., --, ._), and cannot end with a domain extension (.com)",
     ),
-  /*
-    .bail()
-    .custom(async (value) => {
-      const usernameExists = await findTakenUsername(value);
-
-      if (usernameExists) {
-        throw new Error("Username already in database");
-      }
-
-      return true;
-    })
-    .withMessage("The username has already been taken"),
-    */
 ];
 
 async function getUsersCount(req, res, next) {
@@ -194,13 +181,19 @@ const putUser = [
       });
     }
 
-    // username check (with no username change edge case)
+    // username check (with no username change edge case and allow for users to go back to previous username)
     const usernameExists = await findTakenUsername(req.body.username);
     const userInfo = await findUserInfoById(req.params.userId);
+    const lowercasePreviousUsernames = userInfo.previousUsernames.map(
+      (username) => username.toLowerCase(),
+    );
 
     const sameUsername =
       userInfo.username.toLowerCase() === req.body.username.toLowerCase();
-    if (!sameUsername && usernameExists)
+    const isPreviousUsername = lowercasePreviousUsernames.includes(
+      req.body.username.toLowerCase(),
+    );
+    if (!sameUsername && !isPreviousUsername && usernameExists)
       return res.status(400).json({
         apiVersion: "1.0",
         status: "error",
