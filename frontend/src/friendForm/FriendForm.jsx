@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import styles from "./FriendForm.module.css";
 import { compareUsersList, sortPendingAcceptance } from "../utils";
 import { useFetcher } from "react-router";
+import { submittingSvg } from "../assets";
 
 const UserLi = ({
   currentUserId,
@@ -85,7 +86,7 @@ const MessageForm = ({ user }) => {
   let disableButton;
   const selectedUserObject =
     friends && friends.find((friend) => friend.user2 === Number(selectedUser));
-  if (selectedUserObject || !selectedUser) {
+  if (selectedUserObject || !selectedUser || fetcher.state === "submitting") {
     disableButton = true;
   } else {
     disableButton = false;
@@ -210,7 +211,16 @@ const MessageForm = ({ user }) => {
               className={styles.submitButton}
               disabled={disableButton}
             >
-              Send Request
+              {fetcher.state === "submitting" ? (
+                <img
+                  src={submittingSvg}
+                  alt="Submitting icon"
+                  height="30"
+                  className={styles.submittingIcon}
+                />
+              ) : (
+                "Send request"
+              )}
             </button>
           </div>
         </fetcher.Form>

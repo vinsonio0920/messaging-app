@@ -88,7 +88,13 @@
 }
 
 .submitButton {
+  height: 2.75rem;
   margin-top: 1.5rem !important;
+}
+
+.submittingIcon {
+  position: relative;
+  bottom: 0.2rem;
 }
 
 .submitButton:disabled {

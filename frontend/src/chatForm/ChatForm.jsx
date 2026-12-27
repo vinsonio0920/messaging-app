@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import styles from "./ChatForm.module.css";
 import { useFetcher, useNavigate } from "react-router";
 import { sortFriendsList } from "../utils";
+import { submittingSvg } from "../assets";
 
 const FriendLi = ({ friend, selectedFriends, setSelectedFriends }) => {
   function handleButtonClick(event) {
@@ -196,8 +197,18 @@ const ChatForm = ({ user, setShowChatForm, setShowFormOverlay }) => {
               name="type"
               value="chat"
               className={styles.submitButton}
+              disabled={fetcher.state === "submitting"}
             >
-              Send Request
+              {fetcher.state === "submitting" ? (
+                <img
+                  src={submittingSvg}
+                  alt="Submitting icon"
+                  height="30"
+                  className={styles.submittingIcon}
+                />
+              ) : (
+                "Create chat"
+              )}
             </button>
           </div>
         </fetcher.Form>
