@@ -1,4 +1,5 @@
 .settingsContainer {
+  position: relative;
   max-height: 100%;
   padding: 1.25rem clamp(1rem, 4vw, 2rem);
   overflow: auto;
@@ -16,6 +17,10 @@
 
 .settingsContainer label {
   font-weight: 500;
+}
+
+.settingsContainer label[for="password"] {
+  pointer-events: none;
 }
 
 .settingsContainer input {
@@ -171,6 +176,10 @@
   margin-top: 4rem;
 }
 
+.buttonsContainer .submittingIcon {
+  margin-top: 0.25rem;
+}
+
 .resetButton {
   font-size: 1rem;
   font-weight: 500;
@@ -180,6 +189,10 @@
   border-radius: 5px;
   width: 100%;
   margin-bottom: 0.5rem;
+}
+
+.resetButton:disabled {
+  cursor: not-allowed;
 }
 
 .resetButton:hover {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Settings.module.css";
 import { useFetcher, useOutletContext } from "react-router";
+import { submittingSvg } from "../assets";
 
 const Settings = () => {
   const fetcher = useFetcher();
@@ -245,10 +246,22 @@ const Settings = () => {
             type="button"
             className={styles.resetButton}
             onClick={handleResetClick}
+            disabled={fetcher.state === "submitting"}
           >
             Reset changes
           </button>
-          <button type="submit">Save changes</button>
+          <button type="submit" disabled={fetcher.state === "submitting"}>
+            {fetcher.state === "submitting" ? (
+              <img
+                src={submittingSvg}
+                alt="Submitting icon"
+                height="30"
+                className={styles.submittingIcon}
+              />
+            ) : (
+              "Save changes"
+            )}
+          </button>
         </div>
       </fetcher.Form>
     </div>
