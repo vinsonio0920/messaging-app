@@ -7,6 +7,7 @@ import {
 } from "../utils";
 import DOMPurify from "dompurify";
 import styles from "./Chat.module.css";
+import { loadingRingSvg } from "../assets";
 
 const MessageForm = ({
   fetcher,
@@ -52,7 +53,7 @@ const MessageForm = ({
     formError = fetcher.data.errors[0].message;
   }
 
-  if (image || textValue.length > 0) {
+  if (image || textValue.length > 0 || fetcher.state === "submitting") {
     disableSend = false;
   }
 
@@ -184,7 +185,17 @@ const MessageForm = ({
           aria-label="Send message"
           disabled={disableSend}
         >
-          <span className="material-symbols-outlined">send</span> Send
+          {fetcher.state === "submitting" ? (
+            <img
+              src={loadingRingSvg}
+              alt="Submitting icon"
+              height="24"
+              className={styles.submittingIcon}
+            />
+          ) : (
+            <span className="material-symbols-outlined">send</span>
+          )}
+          Send
         </button>
       </div>
       <div className={styles.formErrorContainer}>
