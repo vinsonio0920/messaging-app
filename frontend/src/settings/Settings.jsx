@@ -171,11 +171,11 @@ const Settings = () => {
                 <input
                   id="password"
                   name="password"
-                  type="password"
-                  value={userInfo?.password ?? ""}
+                  type="text"
+                  value="••••••••••••"
                   required
                   readOnly
-                  className={styles.readOnlyInput}
+                  className={`${styles.readOnlyInput} ${styles.passwordInput}`}
                 />
               </div>
             </div>
