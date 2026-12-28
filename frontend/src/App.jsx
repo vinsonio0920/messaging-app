@@ -1,11 +1,19 @@
-import { Link, Outlet, useLoaderData, useNavigate } from "react-router";
+import {
+  Link,
+  Outlet,
+  useLoaderData,
+  useNavigate,
+  useNavigation,
+} from "react-router";
 import { logoSvg } from "./assets/index.js";
 import styles from "./App.module.css";
 import { useEffect, useState } from "react";
 import { MessageForm } from "./friendForm/FriendForm.jsx";
 import { ChatForm } from "./chatForm/ChatForm.jsx";
+import { ChatSkeleton } from "./loading/ChatSkeleton.jsx";
 
 function App() {
+  const navigation = useNavigation();
   const navigate = useNavigate();
   const { user, chats } = useLoaderData();
   const [showSidebar, setShowSidebar] = useState(false);
@@ -325,7 +333,12 @@ function App() {
         </ul>
       </nav>
       <main className={styles.mainContent}>
-        <Outlet context={user} />
+        {navigation.state === "loading" &&
+        navigation.location?.pathname.startsWith("/chats") ? (
+          <ChatSkeleton />
+        ) : (
+          <Outlet context={user} />
+        )}
       </main>
       <div
         className={`overlay ${showSidebarOverlay ? "showOverlay" : ""}`}

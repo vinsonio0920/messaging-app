@@ -98,4 +98,37 @@ const homepageLoader = async () => {
   }
 };
 
-export { appLoader, homepageLoader };
+const chatLoader = async ({ params }) => {
+  try {
+    const { chatId } = params;
+    const url = `${import.meta.env.VITE_SERVER_URL}/chats/${chatId}`;
+
+    const userId = localStorage.getItem("userId");
+    if (!userId) return redirect("/sign-in");
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + localStorage.getItem("jwtToken"),
+      },
+      body: new URLSearchParams({
+        userId: userId,
+      }),
+    });
+    const result = await response.json();
+
+    if (result.status === "success") {
+      return {
+        chatData: result.data,
+      };
+    } else {
+      return {
+        messagesError: true,
+      };
+    }
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+export { appLoader, homepageLoader, chatLoader };

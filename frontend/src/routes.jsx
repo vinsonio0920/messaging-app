@@ -9,7 +9,7 @@ import { App } from "./App.jsx";
 import { Chat } from "./chat/Chat.jsx";
 import { ErrorPage } from "./errorPage/ErrorPage.jsx";
 import { Homepage } from "./homepage/Homepage.jsx";
-import { appLoader, homepageLoader } from "./loaders.js";
+import { appLoader, chatLoader, homepageLoader } from "./loaders.js";
 import { Settings } from "./settings/Settings.jsx";
 import { SignIn } from "./signIn/SignIn.jsx";
 import { SignUp } from "./signUp/SignUp.jsx";
@@ -28,6 +28,7 @@ const routes = [
       {
         path: "/chats/:chatId",
         element: <Chat />,
+        loader: chatLoader,
         action: chatAction,
       },
       {

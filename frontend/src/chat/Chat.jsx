@@ -1,5 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useFetcher, useOutletContext, useParams } from "react-router";
+import {
+  useFetcher,
+  useLoaderData,
+  useOutletContext,
+  useParams,
+} from "react-router";
 import {
   formatChatDate,
   formatChatStartDate,
@@ -330,9 +335,9 @@ const Message = ({ message, members, index, array, user, otherUser }) => {
 // also sort messages by date desc!
 const Chat = () => {
   const user = useOutletContext();
+  const { chatData, messagesError } = useLoaderData();
   const fetcher = useFetcher();
   const { chatId } = useParams();
-  const [chatData, setChatData] = useState(null);
   const [errors, setErrors] = useState([]);
   const [ulPaddingBottom, setUlPaddingBottom] = useState(0);
   const messageFormRef = useRef(null);
@@ -349,38 +354,6 @@ const Chat = () => {
   }
 
   useEffect(() => {
-    if (!user) return;
-
-    async function fetchMessages() {
-      try {
-        const url = `${import.meta.env.VITE_SERVER_URL}/chats/${chatId}`;
-
-        const response = await fetch(url, {
-          method: "POST",
-          headers: {
-            Authorization: "Bearer " + localStorage.getItem("jwtToken"),
-          },
-          body: new URLSearchParams({
-            userId: user.id,
-          }),
-        });
-        const result = await response.json();
-
-        if (result.status === "success") {
-          setChatData(result.data);
-        } else {
-          throw new Error("Error fetching the messages!");
-        }
-      } catch (error) {
-        console.error(error);
-        setErrors((prevState) => [...prevState, "messages"]);
-      }
-    }
-
-    fetchMessages();
-  }, [chatId, user, fetcher.data]);
-
-  useEffect(() => {
     // auto scroll to bottom (newest and message form)
     scrollToBottom("auto");
   }, [chatData]);
@@ -389,7 +362,7 @@ const Chat = () => {
     scrollToBottom();
   }, [messages?.length]);
 
-  if (errors.includes("messages")) {
+  if (messagesError) {
     return (
       <div className={styles.messagesErrorContainer}>
         <p>There was an error getting the chat. Please try again later.</p>
