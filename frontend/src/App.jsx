@@ -8,6 +8,7 @@ import {
 import { logoSvg } from "./assets/index.js";
 import styles from "./App.module.css";
 import { useEffect, useState } from "react";
+import { useSpinDelay } from "spin-delay";
 import { MessageForm } from "./friendForm/FriendForm.jsx";
 import { ChatForm } from "./chatForm/ChatForm.jsx";
 import { ChatSkeleton } from "./loading/ChatSkeleton.jsx";
@@ -23,6 +24,14 @@ function App() {
   const [showFriendsForm, setShowFriendsForm] = useState(false);
   const [showChatForm, setShowChatForm] = useState(false);
   const [errors, setErrors] = useState([]);
+
+  const isNavigating =
+    navigation.state === "loading" &&
+    navigation.location?.pathname.startsWith("/chats");
+  const showSkeleton = useSpinDelay(isNavigating, {
+    delay: 300,
+    minDuration: 400,
+  });
 
   // remove dropdown on any click that isn't the profile's
   useEffect(() => {
@@ -333,13 +342,7 @@ function App() {
         </ul>
       </nav>
       <main className={styles.mainContent}>
-        <ChatSkeleton />
-        {/*navigation.state === "loading" &&
-        navigation.location?.pathname.startsWith("/chats") ? (
-          <ChatSkeleton />
-        ) : (
-          <Outlet context={user} />
-        )*/}
+        {showSkeleton ? <ChatSkeleton /> : <Outlet context={user} />}
       </main>
       <div
         className={`overlay ${showSidebarOverlay ? "showOverlay" : ""}`}
