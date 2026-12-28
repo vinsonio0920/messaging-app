@@ -2,21 +2,14 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid #f0f0f0;
-  height: 4.1rem;
+  height: 4.5rem;
   padding: 0.5rem 1rem;
-}
-
-.leftHeader {
-  display: flex;
-  align-items: center;
 }
 
 .profilePicture {
   width: 2.5rem;
   height: 2.5rem;
-  max-height: 2.5rem;
   display: block;
   background-color: var(--skeleton-background);
   border: 1px solid #e8e8e8;
@@ -26,7 +19,7 @@
 
 .chatName,
 .chatStartDate {
-  width: 7.5rem;
+  width: 8.5rem;
   height: 1.25rem;
   border-radius: 999px;
   background-color: var(--skeleton-background);
@@ -34,6 +27,7 @@
 
 .chatStartDate {
   width: 17.5rem;
+  display: none;
 }
 
 .messageForm {
@@ -60,4 +54,32 @@
   width: 6.075rem;
   height: 2.5rem;
   background-color: #d5d5d5;
+}
+
+@media (min-width: 400px) {
+  .chatName,
+  .chatStartDate {
+    height: 1.1rem;
+  }
+  .chatStartDate {
+    display: block;
+    position: relative;
+    top: 0.35rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .chatName,
+  .chatStartDate {
+    height: 1.25rem;
+  }
+  .profileInfo {
+    display: flex;
+    width: 100%;
+  }
+
+  .chatStartDate {
+    position: static;
+    margin-left: auto;
+  }
 }

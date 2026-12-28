@@ -333,12 +333,13 @@ function App() {
         </ul>
       </nav>
       <main className={styles.mainContent}>
-        {navigation.state === "loading" &&
+        <ChatSkeleton />
+        {/*navigation.state === "loading" &&
         navigation.location?.pathname.startsWith("/chats") ? (
           <ChatSkeleton />
         ) : (
           <Outlet context={user} />
-        )}
+        )*/}
       </main>
       <div
         className={`overlay ${showSidebarOverlay ? "showOverlay" : ""}`}

@@ -4,14 +4,14 @@ const ChatSkeleton = () => {
   return (
     <>
       <header className={styles.chatHeader}>
-        <div className={styles.leftHeader}>
-          <div className={styles.profilePicture}></div>
-          <div className={styles.chatName}></div>
+        <div className={`${styles.profilePicture} pulse`}></div>
+        <div className={styles.profileInfo}>
+          <div className={`${styles.chatName} pulse`}></div>
+          <div className={`${styles.chatStartDate} pulse`}></div>
         </div>
-        <div className={styles.chatStartDate}></div>
       </header>
-      <div className={styles.messageForm}>
-        <div className={styles.submitButton}></div>
+      <div className={`${styles.messageForm} pulse`}>
+        <div className={`${styles.submitButton} pulse`}></div>
       </div>
     </>
   );
