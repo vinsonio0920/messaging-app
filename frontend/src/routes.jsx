@@ -9,6 +9,7 @@ import { App } from "./App.jsx";
 import { Chat } from "./chat/Chat.jsx";
 import { ErrorPage } from "./errorPage/ErrorPage.jsx";
 import { Homepage } from "./homepage/Homepage.jsx";
+import { HydrateElement } from "./hydrateElement/HydrateElement.jsx";
 import { appLoader, chatLoader, homepageLoader } from "./loaders.js";
 import { Settings } from "./settings/Settings.jsx";
 import { SignIn } from "./signIn/SignIn.jsx";
@@ -19,6 +20,7 @@ const routes = [
     path: "/",
     element: <App />,
     errorElement: <ErrorPage />,
+    hydrateFallbackElement: <HydrateElement />,
     children: [
       {
         index: true,

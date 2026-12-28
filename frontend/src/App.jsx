@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { useSpinDelay } from "spin-delay";
 import { MessageForm } from "./friendForm/FriendForm.jsx";
 import { ChatForm } from "./chatForm/ChatForm.jsx";
-import { ChatSkeleton } from "./loading/ChatSkeleton.jsx";
+import { ChatSkeleton } from "./chatSkeleton/ChatSkeleton.jsx";
 
 function App() {
   const navigation = useNavigation();

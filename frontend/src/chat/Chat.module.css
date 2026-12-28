@@ -154,6 +154,7 @@ html:has(.chatHeader) {
   /* vh - main content margin - chatHeader height  */
   max-height: calc(100vh - 2.5rem - 4.5rem);
   overflow: auto;
+  scroll-behavior: smooth;
 }
 
 .chatStartTime {
