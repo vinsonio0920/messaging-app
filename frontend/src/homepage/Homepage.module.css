@@ -304,6 +304,7 @@
   /* vh - main content margin - chatHeader height  */
   max-height: calc(100vh - 2.5rem - 4.5rem);
   overflow: auto;
+  scrollbar-width: none;
 }
 
 .messageLi {
@@ -488,7 +489,6 @@
 
   .chatContainer .messagesUl {
     overflow: auto;
-    scrollbar-width: none;
   }
 
   .usersSection {
